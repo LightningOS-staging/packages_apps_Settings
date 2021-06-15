@@ -100,6 +100,7 @@ android_library {
         "com.android.webapp.flags-aconfig-exported-java",
         "com_android_server_accessibility_flags_lib",
         "connectivity_flags_lib",
+        "glide",
         "notification_flags_lib",
         "securebox",
         "//frameworks/libs/systemui:com_android_systemui_shared_flags_lib",
@@ -276,4 +277,9 @@ android_library_import {
     name: "expandable-bottombar",
     aars: ["libs/lib-expandablebottombar-release.aar"],
     sdk_version: "current",
+}
+
+android_library_import {
+    name: "glide",
+    aars: ["libs/glide-4.16.0.aar"],
 }
