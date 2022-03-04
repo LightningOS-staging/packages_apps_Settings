@@ -1314,7 +1314,10 @@ public class Settings extends SettingsActivity {
     public static class ContactsStorageSettingsActivity extends SettingsActivity {
         /* empty */
     }
-
+    
+     // Thunderbolt Additions.
+    public static class ThunderboltSettingsActivity extends SettingsActivity { /* empty */ }
+    
     public static class ContentProtectionSettingsActivity extends SettingsActivity {
         /* empty */
     }
