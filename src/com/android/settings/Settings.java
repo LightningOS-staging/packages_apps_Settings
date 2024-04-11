@@ -1490,4 +1490,7 @@ public class Settings extends SettingsActivity {
     public static class PersonalContextSettingsActivity extends SettingsActivity {
         /* empty */
     }
+
+    /** Evolution X additions */
+    public static class PrivateDnsSettingsActivity extends SettingsActivity { /* empty */ }
 }
