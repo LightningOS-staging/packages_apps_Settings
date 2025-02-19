@@ -59,31 +59,29 @@ import platform.test.screenshot.matchers.PixelPerfectMatcher
 
 class Injector(step: FingerprintNavigationStep.UiStep) {
 
-    var enrollFlow = Default
-    var fingerprintSensor =
-        FingerprintSensorPropertiesInternal(
-                0 /* sensorId */,
-                SensorProperties.STRENGTH_STRONG,
-                5 /* maxEnrollmentsPerUser */,
-                listOf<ComponentInfoInternal>(),
-                FingerprintSensorProperties.TYPE_REAR,
-                false /* halControlsIllumination */,
-                true /* resetLockoutRequiresHardwareAuthToken */,
-                listOf<SensorLocationInternal>(SensorLocationInternal.DEFAULT),
-            )
-            .toFingerprintSensor()
+  var enrollFlow = Default
+  var fingerprintSensor =
+    FingerprintSensorPropertiesInternal(
+        0 /* sensorId */,
+        SensorProperties.STRENGTH_STRONG,
+        5 /* maxEnrollmentsPerUser */,
+        listOf<ComponentInfoInternal>(),
+        FingerprintSensorProperties.TYPE_REAR,
+        false /* halControlsIllumination */,
+        false /* halHandlesDisplayTouches */,
+        true /* resetLockoutRequiresHardwareAuthToken */,
+        listOf<SensorLocationInternal>(SensorLocationInternal.DEFAULT),
+      )
+      .toFingerprintSensor()
 
-    var accessibilityInteractor =
-        object : AccessibilityInteractor {
-            override fun isEnabledFlow(scope: CoroutineScope): Flow<Boolean> = flowOf(true)
-
-            override val isEnabled: Boolean
-                get() = true
-
-            override fun announce(clazz: Class<*>, announcement: CharSequence?) {}
-
-            override fun interrupt() {}
-        }
+  var accessibilityInteractor =
+    object : AccessibilityInteractor {
+      override fun isEnabledFlow(scope: CoroutineScope): Flow<Boolean> = flowOf(true)
+      override val isEnabled: Boolean
+        get() = true
+      override fun announce(clazz: Class<*>, announcement: CharSequence?) {}
+       override fun interrupt() {}
+    }
 
     var foldStateInteractor =
         object : FoldStateInteractor {
