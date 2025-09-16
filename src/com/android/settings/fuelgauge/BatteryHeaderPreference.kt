@@ -148,7 +148,9 @@ class BatteryHeaderPreference :
             val chargeCounterUah =
                 batteryIntent.getIntExtra(android.os.BatteryManager.EXTRA_CHARGE_COUNTER, -1)
             val batteryDivider =
-                preference.context.resources.getInteger(R.integer.config_battery_divider)
+                preference.context.resources
+                    .getInteger(R.integer.config_battery_divider)
+                    .takeIf { it in 1..10000 } ?: 1000
             preference.apply {
                 setUsageSummary(com.android.settings.Utils.formatPercentage(batteryLevel))
                 if (chargeCounterUah > 0) {
