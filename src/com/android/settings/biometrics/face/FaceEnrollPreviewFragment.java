@@ -70,9 +70,7 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
     private ParticleCollection.Listener mListener;
     private boolean mHalOwnsCamera;
     private Surface mPreviewSurface;
-    private SurfaceView mSurfaceView;
     private Runnable mSurfaceReadyListener;
-    private boolean mPreviewRevealed;
 
     // View used to contain the circular cutout and enrollment animation drawable
     private FaceEnrollProgressView mProgressView;
@@ -124,6 +122,10 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
 
         @Override
         public boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+            if (mPreviewSurface != null) {
+                mPreviewSurface.release();
+                mPreviewSurface = null;
+            }
             return true;
         }
 
@@ -333,6 +335,14 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
      * @param height The height of the texture view
      */
     private void openCamera(int width, int height) {
+        if (mHalOwnsCamera) {
+            // The face HAL opens the camera itself, only provide it a surface to render into.
+            if (mPreviewSurface == null) {
+                mPreviewSurface = new Surface(mTextureView.getSurfaceTexture());
+            }
+            notifySurfaceReady();
+            return;
+        }
         try {
             setUpCameraOutputs();
             mCameraManager.openCamera(mCameraId, mCameraStateCallback, mHandler);
