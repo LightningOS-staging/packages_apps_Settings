@@ -38,7 +38,6 @@ import android.view.Surface;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.TextureView;
-import android.view.View;
 
 import com.android.settings.R;
 import com.android.settings.biometrics.BiometricEnrollSidecar;
@@ -212,29 +211,7 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
         super.onCreate(savedInstanceState);
         mHalOwnsCamera = getResources().getBoolean(R.bool.config_face_enroll_hal_owns_camera);
         mTextureView = getActivity().findViewById(R.id.texture_view);
-        mSurfaceView = getActivity().findViewById(R.id.surface_view);
         mProgressView = getActivity().findViewById(R.id.progress_view);
-
-        if (mHalOwnsCamera) {
-            // The face HAL keeps rendering into the initial preview surface, which is gone once
-            // the activity is recreated. Unlike portrait, locked is respected on large screens.
-            getActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LOCKED);
-
-            // The HAL renders into a SurfaceView buffer.
-            mTextureView.setVisibility(View.GONE);
-
-            // The preview surface is a separate, opaque layer that is not affected by the page's
-            // enter animation, so creating it early briefly reveals an unmasked square through the
-            // still-fading page. Keep it hidden until the page has settled.
-            mSurfaceView.postDelayed(this::revealSurface, PREVIEW_REVEAL_FALLBACK_MS);
-
-            // Pin the surface to a size the HAL supports.
-            mSurfaceView.getHolder().setFixedSize(
-                    getResources().getInteger(R.integer.face_preview_width),
-                    getResources().getInteger(R.integer.face_preview_height));
-
-            return;
-        }
 
         mCameraManager = (CameraManager) getContext().getSystemService(Context.CAMERA_SERVICE);
     }
