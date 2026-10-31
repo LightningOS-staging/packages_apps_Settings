@@ -158,6 +158,9 @@ class BluetoothDevelopmentSettingsFragment :
     }
 
     override fun onRebootDialogConfirmed() {
+        use(BluetoothA2dpHwOffloadPreferenceController::class.java)?.onRebootDialogConfirmed()
+        use(BluetoothLeAudioHwOffloadPreferenceController::class.java)?.onRebootDialogConfirmed()
+        use(BluetoothLeAudioModePreferenceController::class.java)?.onRebootDialogConfirmed()
         use(A2dpHwOffloadPreferenceController::class.java)?.onRebootDialogConfirmed()
         use(LeAudioHwOffloadPreferenceController::class.java)?.onRebootDialogConfirmed()
         use(LeAudioModePreferenceController::class.java)?.onRebootDialogConfirmed()
