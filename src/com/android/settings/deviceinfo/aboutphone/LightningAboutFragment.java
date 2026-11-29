@@ -419,7 +419,6 @@ public class LightningAboutFragment extends Fragment {
         setText(root, R.id.build_number, android.os.Build.DISPLAY);
         setText(root, R.id.security_update, android.os.Build.VERSION.SECURITY_PATCH);
         setText(root, R.id.kernel_info, System.getProperty("os.version", ""));
-        setText(root, R.id.selinux_status, selinuxStatus());
         setText(root, R.id.maintainer, maintainer());
         setText(root, R.id.base_band, baseBand());
         setText(root, R.id.ip_address, ipAddress());
@@ -438,8 +437,11 @@ public class LightningAboutFragment extends Fragment {
             enforcing = SELinux.isSELinuxEnforced();
         } catch (RuntimeException e) {
             Log.w(TAG, "SELinux status unavailable", e);
+            pill.setText(getString(R.string.device_info_default));
             return;
         }
+        pill.setText(getString(enforcing
+                ? R.string.selinux_enforcing : R.string.selinux_permissive));
         pill.setBackgroundResource(enforcing
                 ? R.drawable.vl_selinux_enforcing : R.drawable.vl_selinux_permissive);
         pill.setTextColor(requireContext().getColor(enforcing
@@ -521,17 +523,6 @@ public class LightningAboutFragment extends Fragment {
 
     private String androidVersion() {
         return android.os.Build.VERSION.RELEASE;
-    }
-
-    private String selinuxStatus() {
-        try {
-            return SELinux.isSELinuxEnforced()
-                    ? getString(R.string.selinux_enforcing)
-                    : getString(R.string.selinux_permissive);
-        } catch (RuntimeException e) {
-            Log.w(TAG, "SELinux status unavailable", e);
-            return null;
-        }
     }
 
     private String baseBand() {
