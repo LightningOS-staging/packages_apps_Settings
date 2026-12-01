@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 LightningOS
+    SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/search_action_bar"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:background="@drawable/lt_search_bg"
+    android:clickable="true"
+    android:focusable="true"
+    android:focusedByDefault="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="18dp"
+    android:paddingEnd="8dp">
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_lt_search"
+        android:tint="@color/lt_on_surface_variant" />
+
+    <TextView
+        android:id="@+id/search_bar_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:fontFamily="roboto-flex"
+        android:maxLines="1"
+        android:text="@string/homepage_search"
+        android:textColor="@color/lt_on_surface_variant"
+        android:textSize="16sp" />
+
+    <FrameLayout
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/lt_circle"
+        android:backgroundTint="@color/lt_network_accent"
+        android:importantForAccessibility="no">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_lt_mic"
+            android:tint="@color/lt_network_on_accent" />
+    </FrameLayout>
+</LinearLayout>
