@@ -14,6 +14,7 @@ import android.graphics.drawable.RippleDrawable;
 import android.text.TextPaint;
 import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -129,5 +130,12 @@ public class LightningPageHeaderPreference extends Preference {
         });
         final TextView summary = (TextView) holder.findViewById(android.R.id.summary);
         summary.setTextColor(onContainer);
+
+        final View blocks = holder.findViewById(R.id.lt_page_blocks);
+        if (blocks instanceof ViewGroup && getPreferenceManager() != null
+                && getPreferenceManager().getPreferenceScreen() != null) {
+            new LightningPageBlocks(context, mPage,
+                    getPreferenceManager().getPreferenceScreen(), (ViewGroup) blocks).build();
+        }
     }
 }
