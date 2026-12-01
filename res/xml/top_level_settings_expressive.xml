@@ -31,7 +31,7 @@
     <com.android.settings.widget.LightningGroupCategory
         android:order="-130"
         android:key="top_level_tiles_category">
-        <com.android.settings.widget.HomepagePreference
+        <com.android.settings.widget.HomeTilePreference
             android:fragment="com.android.settings.network.NetworkDashboardFragment"
             android:icon="@drawable/ic_vl_network"
             android:key="top_level_network"
@@ -41,7 +41,7 @@
             settings:highlightableMenuKey="@string/menu_key_network"
             settings:controller="com.android.settings.network.TopLevelNetworkEntryPreferenceController"/>
 
-        <com.android.settings.widget.HomepagePreference
+        <com.android.settings.widget.HomeTilePreference
             android:fragment="com.android.settings.connecteddevice.ConnectedDeviceDashboardFragment"
             android:icon="@drawable/ic_vl_connected"
             android:key="top_level_connected_devices"
@@ -51,7 +51,7 @@
             settings:highlightableMenuKey="@string/menu_key_connected_devices"
             settings:controller="com.android.settings.connecteddevice.TopLevelConnectedDevicesPreferenceController"/>
 
-        <com.android.settings.widget.HomepagePreference
+        <com.android.settings.widget.HomeTilePreference
             android:fragment="com.android.settings.applications.AppDashboardFragment"
             android:icon="@drawable/ic_vl_apps"
             android:key="top_level_apps"
@@ -60,7 +60,7 @@
             android:summary="@string/app_and_notification_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_apps"/>
 
-        <com.android.settings.widget.HomepagePreference
+        <com.android.settings.widget.HomeTilePreference
             android:fragment="com.android.settings.notification.ConfigureNotificationSettings"
             android:icon="@drawable/ic_vl_notifications"
             android:key="top_level_notifications"
@@ -69,7 +69,7 @@
             android:summary="@string/notification_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_notifications"/>
 
-        <com.android.settings.widget.HomepagePreference
+        <com.android.settings.widget.HomeTilePreference
             android:fragment="com.android.settings.notification.SoundSettings"
             android:icon="@drawable/ic_vl_sound"
             android:key="top_level_sound"
@@ -78,7 +78,7 @@
             android:summary="@string/sound_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_sound" />
 
-        <com.android.settings.widget.HomepagePreference
+        <com.android.settings.widget.HomeTilePreference
             android:fragment="com.android.settings.DisplaySettings"
             android:icon="@drawable/ic_vl_display"
             android:key="top_level_display"
