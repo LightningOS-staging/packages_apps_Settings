@@ -36,14 +36,19 @@ import com.android.settings.R;
 
 import com.google.android.material.materialswitch.MaterialSwitch;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 
 public final class LightningPageStyler {
 
     private static final int[][] SWITCH_STATES = {
             {android.R.attr.state_checked}, {}};
+
+    private static final Set<Preference> HIDDEN =
+            Collections.newSetFromMap(new WeakHashMap<>());
 
     private static final Map<Drawable.ConstantState, Boolean> MULTICOLOR =
             new WeakHashMap<>();
@@ -65,6 +70,7 @@ public final class LightningPageStyler {
             return;
         }
         final Context context = list.getContext();
+        LightningPageBlocks.prepare(screen, page);
         applyCategoryLayouts(screen);
         if (screen.findPreference(LightningPageHeaderPreference.KEY) == null) {
             final LightningPageHeaderPreference header =
@@ -102,9 +108,38 @@ public final class LightningPageStyler {
                     style(list, list.getChildAt(i), palette);
                 }
                 updateStatusArea(fragment, list, palette);
+                LightningPageBlocks.maintain(screen, page);
+                hideEmptyCategories(screen);
+                if (LightningPageBlocks.hidesSwitchBar(page)) {
+                    hideSwitchBar(fragment);
+                }
                 return true;
             }
         });
+    }
+
+    private static void hideEmptyCategories(PreferenceGroup group) {
+        for (int i = 0; i < group.getPreferenceCount(); i++) {
+            final Preference preference = group.getPreference(i);
+            if (!(preference instanceof PreferenceCategory)) {
+                continue;
+            }
+            final PreferenceCategory category = (PreferenceCategory) preference;
+            hideEmptyCategories(category);
+            boolean visibleChild = false;
+            for (int j = 0; j < category.getPreferenceCount(); j++) {
+                if (category.getPreference(j).isVisible()) {
+                    visibleChild = true;
+                    break;
+                }
+            }
+            if (!visibleChild && category.isVisible()) {
+                HIDDEN.add(category);
+                category.setVisible(false);
+            } else if (visibleChild && !category.isVisible() && HIDDEN.remove(category)) {
+                category.setVisible(true);
+            }
+        }
     }
 
     private static int headerOrder(PreferenceGroup screen) {
@@ -133,6 +168,14 @@ public final class LightningPageStyler {
                 }
                 applyCategoryLayouts((PreferenceCategory) preference);
             }
+        }
+    }
+
+    private static void hideSwitchBar(PreferenceFragmentCompat fragment) {
+        final Activity activity = fragment.getActivity();
+        final View bar = activity != null ? activity.findViewById(R.id.switch_bar) : null;
+        if (bar != null && bar.getVisibility() != View.GONE) {
+            bar.setVisibility(View.GONE);
         }
     }
 

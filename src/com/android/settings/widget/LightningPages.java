@@ -15,13 +15,16 @@ import java.util.Map;
 public final class LightningPages {
 
     public static final class Page {
+        public final String id;
         public final LightningPalette.Tone tone;
         public final int shape;
         public final int icon;
         public final int title;
         public final int summary;
 
-        Page(LightningPalette.Tone tone, int shape, int icon, int title, int summary) {
+        Page(String id, LightningPalette.Tone tone, int shape, int icon, int title,
+                int summary) {
+            this.id = id;
             this.tone = tone;
             this.shape = shape;
             this.icon = icon;
@@ -31,6 +34,26 @@ public final class LightningPages {
     }
 
     private static final Map<String, Page> PAGES = new HashMap<>();
+    private static final Map<LightningPalette.Tone, String> ID = new HashMap<>();
+
+    static {
+        ID.put(LightningPalette.NETWORK, "network");
+        ID.put(LightningPalette.DEVICES, "devices");
+        ID.put(LightningPalette.APPS, "apps");
+        ID.put(LightningPalette.NOTIFICATIONS, "notifications");
+        ID.put(LightningPalette.SOUND, "sound");
+        ID.put(LightningPalette.MODES, "modes");
+        ID.put(LightningPalette.DISPLAY, "display");
+        ID.put(LightningPalette.STORAGE, "storage");
+        ID.put(LightningPalette.BATTERY, "battery");
+        ID.put(LightningPalette.SYSTEM, "system");
+        ID.put(LightningPalette.SECURITY, "security");
+        ID.put(LightningPalette.LOCATION, "location");
+        ID.put(LightningPalette.PASSWORDS, "passwords");
+        ID.put(LightningPalette.ACCOUNTS, "accounts");
+        ID.put(LightningPalette.SAFETY, "safety");
+        ID.put(LightningPalette.ACCESSIBILITY, "accessibility");
+    }
 
     static {
         put("com.android.settings.network.NetworkDashboardFragment", LightningPalette.NETWORK,
@@ -92,7 +115,8 @@ public final class LightningPages {
 
     private static void put(String fragment, LightningPalette.Tone tone, int shape, int icon,
             int title, int summary) {
-        PAGES.put(fragment, new Page(tone, shape, icon, title, summary));
+        final String id = ID.get(tone);
+        PAGES.put(fragment, new Page(id != null ? id : "", tone, shape, icon, title, summary));
     }
 
     @Nullable
