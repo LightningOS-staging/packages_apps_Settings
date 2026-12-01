@@ -89,6 +89,13 @@
             settings:controller="com.android.settings.display.TopLevelDisplayPreferenceController"/>
     </com.android.settings.widget.LightningGroupCategory>
 
+    <com.android.settings.widget.LightningBannerPreference
+        android:fragment="com.lightning.thunderbolt.ThunderboltSettings"
+        android:key="top_level_thunderbolt"
+        android:order="-125"
+        android:title="@string/lt_banner_thunderbolt_title"
+        android:summary="@string/lt_banner_thunderbolt_summary"/>
+
     <com.android.settings.widget.LightningGroupCategory
         android:order="-120"
         android:key="top_level_personalize_category"
