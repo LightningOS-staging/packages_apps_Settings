@@ -7,4 +7,21 @@
     <string name="lt_home_kicker" translatable="false">LightningOS</string>
     <string name="lt_home_title">Settings</string>
     <string name="lt_home_avatar_description">About phone</string>
+    <string name="lt_card_about_chip">LightningOS <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="lt_card_about_small">Android <xliff:g id="release">%1$s</xliff:g> · Patch <xliff:g id="date">%2$s</xliff:g></string>
+    <string name="lt_card_on">On</string>
+    <string name="lt_card_off">Off</string>
+    <string name="lt_card_wifi_small">Wi‑Fi</string>
+    <string name="lt_card_wifi_disconnected">Not connected</string>
+    <string name="lt_card_battery_charging">Charging</string>
+    <string name="lt_card_battery_full">Full</string>
+    <string name="lt_card_battery_discharging">In use</string>
+    <string name="lt_card_battery_charging_slowly">Charging slowly</string>
+    <string name="lt_card_battery_charging_rapidly">Charging rapidly</string>
+    <string name="lt_card_battery_charged">Fully charged</string>
+    <string name="lt_card_battery_on_battery">On battery</string>
+    <string name="lt_card_storage_small">of <xliff:g id="total">%1$s</xliff:g> used</string>
+    <string name="lt_card_bluetooth_title">Bluetooth</string>
+    <string name="lt_card_bluetooth_disconnected">Not connected</string>
+    <string name="lt_card_bluetooth_off">Turned off</string>
 </resources>
