@@ -256,7 +256,6 @@ public class SettingsHomepageActivity extends FragmentActivity implements
 
         setupEdgeToEdge();
         setContentView(R.layout.settings_homepage_container);
-        setupThunderboltCard();
         setupHomeAvatar();
         mStatusCards = new LightningStatusCards(this);
         mStatusCards.init();
@@ -450,17 +449,6 @@ public class SettingsHomepageActivity extends FragmentActivity implements
         avatar.setOnClickListener(v -> launchDestination(
                 "com.android.settings.deviceinfo.aboutphone.LightningAboutFragment",
                 R.string.about_settings));
-    }
-
-    private void setupThunderboltCard() {
-        final View card = findViewById(R.id.vl_thunderbolt_strip);
-        if (card == null) {
-            return;
-        }
-        card.setOnClickListener(v -> {
-            final Intent intent = new Intent(this, Settings.ThunderboltSettingsActivity.class);
-            startActivity(intent);
-        });
     }
 
     private void launchDestination(String className, int titleRes) {
