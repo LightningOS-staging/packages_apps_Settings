@@ -13,7 +13,7 @@
         android:layout_height="match_parent"
         android:background="@color/lt_bg"
         android:clipToPadding="false"
-        android:paddingTop="8dp"
+        android:paddingTop="0dp"
         android:paddingBottom="24dp"
         app:layout_behavior="com.android.settings.widget.HomepageAppBarScrollingViewBehavior">
 
@@ -23,227 +23,44 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <com.android.settings.widget.ChamferFrameLayout
-                android:id="@+id/vl_pulse_card"
+            <HorizontalScrollView
+                android:id="@+id/lt_status_cards"
                 android:layout_width="match_parent"
-                android:layout_height="132dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="16dp"
-                android:background="?android:attr/selectableItemBackground"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
                 android:paddingStart="16dp"
-                android:paddingTop="18dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="18dp"
-                app:chamferCorner="tr"
-                app:chamferSize="32dp"
-                app:cornerRadius="24dp"
-                app:fillColor="@color/vl_ink">
+                android:paddingTop="8dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="6dp"
+                android:scrollbars="none">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:orientation="horizontal">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                    <include
+                        android:id="@+id/lt_card_about"
+                        layout="@layout/lt_status_card" />
 
-                        <TextView
-                            android:id="@+id/vl_pulse_device"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:ellipsize="end"
-                            android:fontFamily="sans-serif-medium"
-                            android:maxLines="1"
-                            android:textColor="@color/vl_on_ink"
-                            android:textSize="18sp" />
+                    <include
+                        android:id="@+id/lt_card_wifi"
+                        layout="@layout/lt_status_card" />
 
-                        <TextView
-                            android:id="@+id/vl_pulse_version"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:layout_marginEnd="22dp"
-                            android:background="@drawable/vl_pill_outline"
-                            android:ellipsize="end"
-                            android:fontFamily="sans-serif-medium"
-                            android:gravity="center"
-                            android:letterSpacing="0.04"
-                            android:maxLines="1"
-                            android:paddingStart="10dp"
-                            android:paddingTop="3dp"
-                            android:paddingEnd="10dp"
-                            android:paddingBottom="3dp"
-                            android:textColor="@color/vl_volt"
-                            android:textSize="11sp" />
-                    </LinearLayout>
+                    <include
+                        android:id="@+id/lt_card_battery"
+                        layout="@layout/lt_status_card" />
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:baselineAligned="false"
-                        android:orientation="horizontal">
+                    <include
+                        android:id="@+id/lt_card_storage"
+                        layout="@layout/lt_status_card" />
 
-                        <LinearLayout
-                            android:id="@+id/vl_pulse_battery_col"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:background="?android:attr/selectableItemBackground"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
-                                android:letterSpacing="0.12"
-                                android:text="@string/vl_pulse_battery"
-                                android:textAllCaps="true"
-                                android:textColor="@color/vl_on_ink_2"
-                                android:textSize="10sp" />
-
-                            <TextView
-                                android:id="@+id/vl_pulse_battery_value"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:fontFamily="sans-serif-medium"
-                                android:text="@string/vl_placeholder"
-                                android:textColor="@color/vl_on_ink"
-                                android:textSize="24sp" />
-
-                            <ProgressBar
-                                android:id="@+id/vl_pulse_battery_bar"
-                                style="?android:attr/progressBarStyleHorizontal"
-                                android:layout_width="match_parent"
-                                android:layout_height="4dp"
-                                android:layout_marginTop="8dp"
-                                android:max="100"
-                                android:progress="0"
-                                android:progressBackgroundTint="@color/vl_ink_track"
-                                android:progressTint="@color/vl_volt" />
-                        </LinearLayout>
-
-                        <View
-                            android:layout_width="1dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginStart="14dp"
-                            android:layout_marginEnd="14dp"
-                            android:background="@color/vl_ink_track" />
-
-                        <LinearLayout
-                            android:id="@+id/vl_pulse_storage_col"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:background="?android:attr/selectableItemBackground"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
-                                android:letterSpacing="0.12"
-                                android:text="@string/vl_pulse_storage"
-                                android:textAllCaps="true"
-                                android:textColor="@color/vl_on_ink_2"
-                                android:textSize="10sp" />
-
-                            <LinearLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:id="@+id/vl_pulse_storage_value"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:fontFamily="sans-serif-medium"
-                                    android:text="@string/vl_placeholder"
-                                    android:textColor="@color/vl_on_ink"
-                                    android:textSize="24sp" />
-
-                                <TextView
-                                    android:id="@+id/vl_pulse_storage_total"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="bottom"
-                                    android:textColor="@color/vl_on_ink_2"
-                                    android:textSize="13sp" />
-                            </LinearLayout>
-
-                            <ProgressBar
-                                android:id="@+id/vl_pulse_storage_bar"
-                                style="?android:attr/progressBarStyleHorizontal"
-                                android:layout_width="match_parent"
-                                android:layout_height="4dp"
-                                android:layout_marginTop="8dp"
-                                android:max="100"
-                                android:progress="0"
-                                android:progressBackgroundTint="@color/vl_ink_track"
-                                android:progressTint="@color/vl_volt" />
-                        </LinearLayout>
-
-                        <View
-                            android:layout_width="1dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginStart="14dp"
-                            android:layout_marginEnd="14dp"
-                            android:background="@color/vl_ink_track" />
-
-                        <LinearLayout
-                            android:id="@+id/vl_pulse_patch_col"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:background="?android:attr/selectableItemBackground"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
-                                android:letterSpacing="0.12"
-                                android:text="@string/vl_pulse_patch"
-                                android:textAllCaps="true"
-                                android:textColor="@color/vl_on_ink_2"
-                                android:textSize="10sp" />
-
-                            <TextView
-                                android:id="@+id/vl_pulse_patch_value"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:fontFamily="sans-serif-medium"
-                                android:text="@string/vl_placeholder"
-                                android:textColor="@color/vl_on_ink"
-                                android:textSize="24sp" />
-
-                            <TextView
-                                android:id="@+id/vl_pulse_patch_sub"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:ellipsize="end"
-                                android:maxLines="1"
-                                android:textColor="@color/vl_on_ink_2"
-                                android:textSize="11sp" />
-                        </LinearLayout>
-                    </LinearLayout>
+                    <include
+                        android:id="@+id/lt_card_bluetooth"
+                        layout="@layout/lt_status_card" />
                 </LinearLayout>
-            </com.android.settings.widget.ChamferFrameLayout>
+            </HorizontalScrollView>
 
             <com.android.settings.widget.ChamferFrameLayout
                 android:id="@+id/vl_thunderbolt_strip"
