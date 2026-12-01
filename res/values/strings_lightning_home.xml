@@ -30,4 +30,14 @@
     <string name="lt_group_support">Support</string>
     <string name="lt_banner_thunderbolt_title" translatable="false">Thunderbolt</string>
     <string name="lt_banner_thunderbolt_summary">Customise how LightningOS looks and feels</string>
+    <string name="lt_tile_summary_join"><xliff:g id="first">%1$s</xliff:g> · <xliff:g id="second">%2$s</xliff:g></string>
+    <string name="lt_tile_usb_charging">USB charging</string>
+    <string name="lt_tile_brightness">Brightness <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="lt_tile_sound_muted">Muted</string>
+    <string name="lt_tile_sound_vibrate">Vibrate</string>
+    <string name="lt_tile_sound_ring">Ring <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <plurals name="lt_tile_apps">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> app</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> apps</item>
+    </plurals>
 </resources>
