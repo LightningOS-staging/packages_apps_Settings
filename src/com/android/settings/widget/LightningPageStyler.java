@@ -21,6 +21,7 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.SeekBar;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -35,6 +36,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.settings.R;
 
 import com.google.android.material.materialswitch.MaterialSwitch;
+import com.google.android.material.slider.Slider;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -231,6 +233,21 @@ public final class LightningPageStyler {
         if (switchView instanceof MaterialSwitch) {
             styleSwitch((MaterialSwitch) switchView, palette);
         }
+        final View seekBar = view.findViewById(com.android.internal.R.id.seekbar);
+        if (seekBar instanceof SeekBar && seekBar.getTag(R.id.lt_shape) == null) {
+            final SeekBar bar = (SeekBar) seekBar;
+            bar.setProgressTintList(ColorStateList.valueOf(palette.accent));
+            bar.setProgressBackgroundTintList(ColorStateList.valueOf(palette.containerHigh));
+            bar.setThumbTintList(ColorStateList.valueOf(palette.accent));
+            bar.setTag(R.id.lt_shape, Boolean.TRUE);
+        }
+        final Slider slider = findSlider(view);
+        if (slider != null && slider.getTag(R.id.lt_shape) == null) {
+            slider.setTrackActiveTintList(ColorStateList.valueOf(palette.accent));
+            slider.setTrackInactiveTintList(ColorStateList.valueOf(palette.containerHigh));
+            slider.setThumbTintList(ColorStateList.valueOf(palette.accent));
+            slider.setTag(R.id.lt_shape, Boolean.TRUE);
+        }
     }
 
     private static boolean isCardRow(@Nullable Preference preference) {
@@ -358,6 +375,23 @@ public final class LightningPageStyler {
         final boolean result = major > 1;
         MULTICOLOR.put(state, result);
         return result;
+    }
+
+    @Nullable
+    private static Slider findSlider(View view) {
+        if (view instanceof Slider) {
+            return (Slider) view;
+        }
+        if (view instanceof ViewGroup) {
+            final ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                final Slider found = findSlider(group.getChildAt(i));
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
     }
 
     private static void styleSwitch(MaterialSwitch view, Palette palette) {
