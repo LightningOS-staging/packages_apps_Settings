@@ -24,6 +24,8 @@
     </style>
 
     <style name="Theme.Settings.Expressive" parent="Theme.SettingsBase.Expressive">
+        <item name="android:colorBackground">@color/lt_bg</item>
+        <item name="android:windowBackground">@color/lt_bg</item>
         <item name="android:clipToPadding">false</item>
         <item name="android:clipChildren">false</item>
         <item name="preferenceTheme">@style/SettingsPreferenceTheme.Expressive</item>
@@ -90,8 +92,8 @@
     </style>
 
     <style name="Theme.Settings.Home.Expressive" parent="Theme.Settings.Expressive.NoActionBar">
-        <item name="android:colorBackground">@color/vl_bg</item>
-        <item name="android:windowBackground">@color/vl_bg</item>
+        <item name="android:colorBackground">@color/lt_bg</item>
+        <item name="android:windowBackground">@color/lt_bg</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
