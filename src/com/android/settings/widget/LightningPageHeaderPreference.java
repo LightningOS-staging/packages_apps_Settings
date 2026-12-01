@@ -118,6 +118,7 @@ public class LightningPageHeaderPreference extends Preference {
         });
 
         final TextView kicker = (TextView) holder.findViewById(R.id.lt_page_kicker);
+        kicker.setText(mPage.kicker);
         kicker.setTextColor(onContainer);
         final TextView title = (TextView) holder.findViewById(android.R.id.title);
         title.setTextColor(onContainer);

@@ -21,10 +21,12 @@ public final class LightningPages {
         public final int icon;
         public final int title;
         public final int summary;
+        public final int kicker;
 
         Page(String id, LightningPalette.Tone tone, int shape, int icon, int title,
-                int summary) {
+                int summary, int kicker) {
             this.id = id;
+            this.kicker = kicker;
             this.tone = tone;
             this.shape = shape;
             this.icon = icon;
@@ -111,12 +113,28 @@ public final class LightningPages {
                 R.string.lt_page_accessibility_sub);
     }
 
+    static {
+        put("about", "com.android.settings.deviceinfo.aboutphone.LightningAboutFragment",
+                LightningPalette.ABOUT, R.drawable.lt_shape_cookie, R.drawable.ic_lt_smartphone,
+                R.string.lt_about_title, R.string.lt_about_sub, R.string.lt_about_kicker);
+        put("moreinfo", "com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment",
+                LightningPalette.ABOUT, R.drawable.lt_shape_clover, R.drawable.ic_lt_info,
+                R.string.lt_moreinfo_title, R.string.lt_moreinfo_sub,
+                R.string.lt_moreinfo_kicker);
+    }
+
     private LightningPages() {}
 
     private static void put(String fragment, LightningPalette.Tone tone, int shape, int icon,
             int title, int summary) {
         final String id = ID.get(tone);
-        PAGES.put(fragment, new Page(id != null ? id : "", tone, shape, icon, title, summary));
+        PAGES.put(fragment, new Page(id != null ? id : "", tone, shape, icon, title, summary,
+                R.string.lt_page_kicker));
+    }
+
+    private static void put(String id, String fragment, LightningPalette.Tone tone, int shape,
+            int icon, int title, int summary, int kicker) {
+        PAGES.put(fragment, new Page(id, tone, shape, icon, title, summary, kicker));
     }
 
     @Nullable
