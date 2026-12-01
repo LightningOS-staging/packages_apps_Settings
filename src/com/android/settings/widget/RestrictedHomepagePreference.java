@@ -54,6 +54,7 @@ public class RestrictedHomepagePreference extends RestrictedTopLevelPreference i
     public void onBindViewHolder(PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
         mHelper.onBindViewHolder(holder);
+        LightningHomeStyle.bindRow(this, holder);
     }
 
     @Override

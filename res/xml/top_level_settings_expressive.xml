@@ -20,24 +20,22 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:key="top_level_settings">
 
-    <com.android.settings.widget.VlPreferenceCategory
+    <com.android.settings.widget.LightningGroupCategory
         android:order="-150"
         android:key="top_level_account_category"/>
 
-    <com.android.settings.widget.VlPreferenceCategory
+    <com.android.settings.widget.LightningGroupCategory
         android:order="-140"
-        android:key="top_level_account_category"
-        android:layout="@layout/settingslib_expressive_untitled_preference_category"/>
+        android:key="top_level_account_category"/>
 
-    <com.android.settings.widget.VlPreferenceCategory
+    <com.android.settings.widget.LightningGroupCategory
         android:order="-130"
-        android:key="top_level_connectivity_category"
-        android:title="@string/vl_zone_connection">
+        android:key="top_level_tiles_category">
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.network.NetworkDashboardFragment"
             android:icon="@drawable/ic_vl_network"
             android:key="top_level_network"
-            android:order="-20"
+            android:order="10"
             android:title="@string/network_dashboard_title"
             android:summary="@string/summary_placeholder"
             settings:highlightableMenuKey="@string/menu_key_network"
@@ -47,22 +45,17 @@
             android:fragment="com.android.settings.connecteddevice.ConnectedDeviceDashboardFragment"
             android:icon="@drawable/ic_vl_connected"
             android:key="top_level_connected_devices"
-            android:order="-10"
+            android:order="20"
             android:title="@string/connected_devices_dashboard_title"
             android:summary="@string/connected_devices_dashboard_default_summary"
             settings:highlightableMenuKey="@string/menu_key_connected_devices"
             settings:controller="com.android.settings.connecteddevice.TopLevelConnectedDevicesPreferenceController"/>
-    </com.android.settings.widget.VlPreferenceCategory>
 
-    <com.android.settings.widget.VlPreferenceCategory
-        android:order="-120"
-        android:key="top_level_personalize_category"
-        android:title="@string/vl_zone_personalize">
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.applications.AppDashboardFragment"
             android:icon="@drawable/ic_vl_apps"
             android:key="top_level_apps"
-            android:order="-60"
+            android:order="30"
             android:title="@string/apps_dashboard_title"
             android:summary="@string/app_and_notification_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_apps"/>
@@ -71,7 +64,7 @@
             android:fragment="com.android.settings.notification.ConfigureNotificationSettings"
             android:icon="@drawable/ic_vl_notifications"
             android:key="top_level_notifications"
-            android:order="-50"
+            android:order="40"
             android:title="@string/configure_notification_settings"
             android:summary="@string/notification_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_notifications"/>
@@ -80,11 +73,26 @@
             android:fragment="com.android.settings.notification.SoundSettings"
             android:icon="@drawable/ic_vl_sound"
             android:key="top_level_sound"
-            android:order="-40"
+            android:order="50"
             android:title="@string/sound_settings"
             android:summary="@string/sound_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_sound" />
 
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.DisplaySettings"
+            android:icon="@drawable/ic_vl_display"
+            android:key="top_level_display"
+            android:order="60"
+            android:title="@string/display_settings"
+            android:summary="@string/display_dashboard_summary"
+            settings:highlightableMenuKey="@string/menu_key_display"
+            settings:controller="com.android.settings.display.TopLevelDisplayPreferenceController"/>
+    </com.android.settings.widget.LightningGroupCategory>
+
+    <com.android.settings.widget.LightningGroupCategory
+        android:order="-120"
+        android:key="top_level_personalize_category"
+        android:title="@string/lt_group_personalise">
         <com.android.settings.widget.RestrictedHomepagePreference
             android:fragment="com.android.settings.notification.modes.ZenModesListFragment"
             android:icon="@drawable/ic_vl_modes"
@@ -105,16 +113,6 @@
             settings:highlightableMenuKey="@string/menu_key_communal"
             settings:controller="com.android.settings.communal.CommunalPreferenceController"/>
 
-        <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.DisplaySettings"
-            android:icon="@drawable/ic_vl_display"
-            android:key="top_level_display"
-            android:order="-20"
-            android:title="@string/display_settings"
-            android:summary="@string/display_dashboard_summary"
-            settings:highlightableMenuKey="@string/menu_key_display"
-            settings:controller="com.android.settings.display.TopLevelDisplayPreferenceController"/>
-
         <com.android.settings.widget.RestrictedHomepagePreference
             android:icon="@drawable/ic_vl_wallpaper"
             android:key="top_level_wallpaper"
@@ -123,12 +121,12 @@
             android:summary="@string/wallpaper_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_wallpaper"
             settings:controller="com.android.settings.display.TopLevelWallpaperPreferenceController"/>
-    </com.android.settings.widget.VlPreferenceCategory>
+    </com.android.settings.widget.LightningGroupCategory>
 
-    <com.android.settings.widget.VlPreferenceCategory
+    <com.android.settings.widget.LightningGroupCategory
         android:order="-110"
         android:key="top_level_system_info_category"
-        android:title="@string/vl_zone_system">
+        android:title="@string/lt_group_system">
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.deviceinfo.StorageDashboardFragment"
             android:icon="@drawable/ic_vl_storage"
@@ -138,8 +136,8 @@
             android:summary="@string/summary_placeholder"
             settings:highlightableMenuKey="@string/menu_key_storage"
             settings:controller="com.android.settings.deviceinfo.TopLevelStoragePreferenceController"/>
-         
-         <com.android.settings.widget.HomepagePreference
+
+        <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.fuelgauge.batteryusage.PowerUsageSummary"
             android:icon="@drawable/ic_vl_battery"
             android:key="top_level_battery"
@@ -167,12 +165,12 @@
             android:summary="@string/summary_placeholder"
             settings:highlightableMenuKey="@string/menu_key_about_device"
             settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController"/>
-    </com.android.settings.widget.VlPreferenceCategory>
+    </com.android.settings.widget.LightningGroupCategory>
 
-    <com.android.settings.widget.VlPreferenceCategory
+    <com.android.settings.widget.LightningGroupCategory
         android:order="-100"
         android:key="top_level_security_privacy_category"
-        android:title="@string/vl_zone_security">
+        android:title="@string/lt_group_security">
         <com.android.settings.widget.HomepagePreference
             android:icon="@drawable/ic_vl_safety"
             android:key="top_level_safety_center"
@@ -261,17 +259,16 @@
             android:fragment="com.android.settings.emergency.EmergencyDashboardFragment"
             settings:isPreferenceVisible="@bool/config_show_emergency_settings"
             settings:highlightableMenuKey="@string/menu_key_emergency"/>
-    </com.android.settings.widget.VlPreferenceCategory>
+    </com.android.settings.widget.LightningGroupCategory>
 
-    <com.android.settings.widget.VlPreferenceCategory
+    <com.android.settings.widget.LightningGroupCategory
         android:order="-90"
         android:key="top_level_account_category"/>
 
-    <com.android.settings.widget.VlPreferenceCategory
+    <com.android.settings.widget.LightningGroupCategory
         android:order="100"
         android:key="top_level_support_category"
-        android:title="@string/vl_zone_support">
-
+        android:title="@string/lt_group_support">
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.accessibility.AccessibilitySettings"
             android:icon="@drawable/ic_vl_accessibility"
@@ -290,6 +287,5 @@
             android:summary="@string/support_summary"
             settings:highlightableMenuKey="@string/menu_key_support"
             settings:controller="com.android.settings.support.SupportPreferenceController"/>
-    </com.android.settings.widget.VlPreferenceCategory>
+    </com.android.settings.widget.LightningGroupCategory>
 </PreferenceScreen>
-
