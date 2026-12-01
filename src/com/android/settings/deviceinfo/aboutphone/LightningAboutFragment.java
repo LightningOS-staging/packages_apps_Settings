@@ -97,6 +97,7 @@ public class LightningAboutFragment extends Fragment {
         bindValueDialogs(view);
         bindAndroidVersionEasterEgg(view);
         bindRename(view);
+        bindPageHeader(view);
         loadWallpaper();
 
         final View more = view.findViewById(R.id.l_more_info);
@@ -109,6 +110,33 @@ public class LightningAboutFragment extends Fragment {
                 startActivity(intent);
             });
         }
+    }
+
+    private void bindPageHeader(View root) {
+        final View back = root.findViewById(R.id.lt_about_back);
+        if (back != null) {
+            back.setOnClickListener(v -> requireActivity().getOnBackPressedDispatcher()
+                    .onBackPressed());
+        }
+        final View header = root.findViewById(R.id.lt_about_header);
+        final View scroll = root.findViewById(R.id.scrollview);
+        final Activity activity = getActivity();
+        if (header == null || scroll == null || activity == null) {
+            return;
+        }
+        final View content = activity.findViewById(R.id.content_parent);
+        if (content != null) {
+            content.setBackgroundColor(activity.getColor(R.color.lt_bg));
+        }
+        final View window = activity.findViewById(android.R.id.content);
+        if (window == null) {
+            return;
+        }
+        final int headerColor = activity.getColor(R.color.lt_about);
+        final int pageColor = activity.getColor(R.color.lt_bg);
+        window.setBackgroundColor(headerColor);
+        scroll.setOnScrollChangeListener((View v, int x, int y, int oldX, int oldY) ->
+                window.setBackgroundColor(y < header.getHeight() ? headerColor : pageColor));
     }
 
     private void bindRename(View root) {
@@ -328,7 +356,10 @@ public class LightningAboutFragment extends Fragment {
         setText(root, R.id.brand_version, prop("ro.lightning.version.base"));
         setText(root, R.id.about_package, prop("ro.lightning.packagetype").toUpperCase());
         setText(root, R.id.about_build_type, prop("ro.lightning.buildtype").toUpperCase());
-        setText(root, R.id.about_build_id, lightningBuildId());
+        setText(root, R.id.about_build_id, firstNonEmpty(prop("ro.lightning.codename"),
+                lightningBuildId()));
+        setText(root, R.id.about_codename, firstNonEmpty(prop("ro.lightning.device"),
+                android.os.Build.DEVICE));
         bindSub(root);
     }
 
@@ -457,10 +488,11 @@ public class LightningAboutFragment extends Fragment {
         }
         pill.setText(getString(enforcing
                 ? R.string.selinux_enforcing : R.string.selinux_permissive));
-        pill.setBackgroundResource(enforcing
-                ? R.drawable.vl_selinux_enforcing : R.drawable.vl_selinux_permissive);
+        pill.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                requireContext().getColor(enforcing
+                        ? R.color.lt_about_accent : R.color.lt_location_accent)));
         pill.setTextColor(requireContext().getColor(enforcing
-                ? R.color.vl_on_volt : R.color.vl_selinux_permissive_text));
+                ? R.color.lt_about_on_accent : R.color.lt_location_on_accent));
     }
 
     private void setText(View root, int id, String value) {
@@ -520,11 +552,7 @@ public class LightningAboutFragment extends Fragment {
         final String name = Settings.Global.getString(
                 requireContext().getContentResolver(), Settings.Global.DEVICE_NAME);
         final String model = TextUtils.isEmpty(name) ? android.os.Build.MODEL : name;
-        if (TextUtils.isEmpty(model)) {
-            return null;
-        }
-        final String codename = android.os.Build.DEVICE;
-        return TextUtils.isEmpty(codename) ? model : model + " | " + codename;
+        return TextUtils.isEmpty(model) ? null : model;
     }
 
     private String maintainer() {
