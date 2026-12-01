@@ -24,4 +24,8 @@
     <string name="lt_card_bluetooth_title">Bluetooth</string>
     <string name="lt_card_bluetooth_disconnected">Not connected</string>
     <string name="lt_card_bluetooth_off">Turned off</string>
+    <string name="lt_group_personalise">Personalise</string>
+    <string name="lt_group_system">System</string>
+    <string name="lt_group_security">Security</string>
+    <string name="lt_group_support">Support</string>
 </resources>
