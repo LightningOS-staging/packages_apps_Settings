@@ -93,4 +93,6 @@
     <color name="lt_accessibility_on_accent">#00105A</color>
     <color name="lt_lime">#384B00</color>
     <color name="lt_on_lime">#DCF59A</color>
+    <color name="lt_banner_shape">@color/lt_thunder</color>
+    <color name="lt_banner_glyph">@color/lt_thunder_on</color>
 </resources>
