@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 LightningOS
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="lt_page_kicker">Settings</string>
+    <string name="lt_page_back">Back</string>
+    <string name="lt_page_network_title">Network &amp; internet</string>
+    <string name="lt_page_network_sub">Mobile, Wi‑Fi, hotspot</string>
+    <string name="lt_page_devices_title">Connected devices</string>
+    <string name="lt_page_devices_sub">Bluetooth, pairing</string>
+    <string name="lt_page_apps_title">Apps</string>
+    <string name="lt_page_apps_sub">Recent apps, default apps</string>
+    <string name="lt_page_notifications_title">Notifications</string>
+    <string name="lt_page_notifications_sub">Notification history, conversations</string>
+    <string name="lt_page_sound_title">Sound &amp; vibration</string>
+    <string name="lt_page_sound_sub">Volume and vibration</string>
+    <string name="lt_page_modes_title">Modes</string>
+    <string name="lt_page_modes_sub">Do Not Disturb, Sleeping</string>
+    <string name="lt_page_display_title">Display</string>
+    <string name="lt_page_display_sub">Dark theme, font size, brightness</string>
+    <string name="lt_page_storage_title">Storage</string>
+    <string name="lt_page_storage_sub">Apps, files and free space</string>
+    <string name="lt_page_battery_title">Battery</string>
+    <string name="lt_page_battery_sub">Usage, saver and charging</string>
+    <string name="lt_page_system_title">System</string>
+    <string name="lt_page_system_sub">Languages, gestures, time</string>
+    <string name="lt_page_security_title">Security &amp; privacy</string>
+    <string name="lt_page_security_sub">App security, device lock, permissions</string>
+    <string name="lt_page_location_title">Location</string>
+    <string name="lt_page_location_sub">Apps and services</string>
+    <string name="lt_page_passwords_title">Passwords &amp; passkeys</string>
+    <string name="lt_page_passwords_sub">Suggestions for sign-in &amp; autofill</string>
+    <string name="lt_page_accounts_title">Accounts and backup</string>
+    <string name="lt_page_accounts_sub">Back up data, copy data from another device</string>
+    <string name="lt_page_safety_title">Safety &amp; emergency</string>
+    <string name="lt_page_safety_sub">Emergency SOS, medical info, alerts</string>
+    <string name="lt_page_accessibility_title">Accessibility</string>
+    <string name="lt_page_accessibility_sub">Display, interaction, audio</string>
+</resources>
