@@ -86,7 +86,6 @@ import com.android.settings.homepage.contextualcards.ContextualCardsFragment;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.safetycenter.SafetyCenterManagerWrapper;
 import com.android.settings.search.SearchResultTrampoline;
-import com.android.settingslib.Utils;
 import com.android.settingslib.core.lifecycle.HideNonSystemOverlayMixin;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
@@ -274,6 +273,7 @@ public class SettingsHomepageActivity extends FragmentActivity implements
         setContentView(R.layout.settings_homepage_container);
         setupThunderboltCard();
         setupPulseCard();
+        setupHomeAvatar();
 
         mIsTwoPane = ActivityEmbeddingUtils.isAlreadyEmbedded(this);
 
@@ -443,10 +443,16 @@ public class SettingsHomepageActivity extends FragmentActivity implements
 
                     // reset the top padding of search bar container to original top padding
                     // plus insets top.
+                    View appBar = findViewById(R.id.app_bar);
+                    appBar.setPadding(appBar.getPaddingLeft(), insets.top,
+                            appBar.getPaddingRight(), appBar.getPaddingBottom());
+                    View scrim = findViewById(R.id.lt_status_scrim);
+                    scrim.getLayoutParams().height = insets.top;
+                    scrim.requestLayout();
                     View container = findViewById(R.id.app_bar_container);
                     final int top_padding = getResources().getDimensionPixelSize(
-                            R.dimen.vl_header_top_padding);
-                    container.setPadding(container.getPaddingLeft(), top_padding + insets.top,
+                            R.dimen.lt_header_top_padding);
+                    container.setPadding(container.getPaddingLeft(), top_padding,
                             container.getPaddingRight(), container.getPaddingBottom());
 
                     // Return CONSUMED if you don't want the window insets to keep being
@@ -468,6 +474,20 @@ public class SettingsHomepageActivity extends FragmentActivity implements
             mPulseExecutor.shutdownNow();
             mPulseExecutor = null;
         }
+    }
+
+    private void setupHomeAvatar() {
+        final View avatar = findViewById(R.id.lt_home_avatar);
+        final TextView letter = findViewById(R.id.lt_home_avatar_letter);
+        if (avatar == null || letter == null) {
+            return;
+        }
+        final String name = getSystemService(UserManager.class).getUserName();
+        letter.setText(TextUtils.isEmpty(name)
+                ? "" : name.substring(0, name.offsetByCodePoints(0, 1)).toUpperCase());
+        avatar.setOnClickListener(v -> launchDestination(
+                "com.android.settings.deviceinfo.aboutphone.LightningAboutFragment",
+                R.string.about_settings));
     }
 
     private void setupThunderboltCard() {
@@ -629,7 +649,7 @@ public class SettingsHomepageActivity extends FragmentActivity implements
         final Window window = getWindow();
         final int color = mIsTwoPane
                 ? getColor(R.color.settings_two_pane_background_color)
-                : Utils.getColorAttrDefaultColor(this, android.R.attr.colorBackground);
+                : getColor(R.color.lt_bg);
 
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
 
