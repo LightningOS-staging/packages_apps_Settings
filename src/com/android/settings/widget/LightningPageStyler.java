@@ -7,10 +7,19 @@ package com.android.settings.widget;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.drawable.AdaptiveIconDrawable;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -23,7 +32,19 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.settings.R;
 
+import com.google.android.material.materialswitch.MaterialSwitch;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.WeakHashMap;
+
 public final class LightningPageStyler {
+
+    private static final int[][] SWITCH_STATES = {
+            {android.R.attr.state_checked}, {}};
+
+    private static final Map<Drawable.ConstantState, Boolean> MULTICOLOR =
+            new WeakHashMap<>();
 
     private LightningPageStyler() {}
 
@@ -138,17 +159,136 @@ public final class LightningPageStyler {
             }
             return;
         }
+        if (view.findViewById(R.id.lt_page_back) != null) {
+            return;
+        }
+        final View iconView = view.findViewById(android.R.id.icon);
+        if (iconView instanceof ImageView && iconView.getVisibility() == View.VISIBLE) {
+            styleIcon((ImageView) iconView, list.getChildAdapterPosition(view), palette);
+        }
+        View switchView = view.findViewById(R.id.switchWidget);
+        if (!(switchView instanceof MaterialSwitch)) {
+            switchView = view.findViewById(android.R.id.switch_widget);
+        }
+        if (switchView instanceof MaterialSwitch) {
+            styleSwitch((MaterialSwitch) switchView, palette);
+        }
+    }
+
+    private static void styleIcon(ImageView icon, int position, Palette palette) {
+        final Drawable drawable = icon.getDrawable();
+        if (drawable == null || drawable instanceof BitmapDrawable
+                || drawable instanceof AdaptiveIconDrawable || isMulticolor(drawable)) {
+            if (icon.getTag(R.id.lt_shape) != null) {
+                icon.setBackground(null);
+                icon.setImageTintList(null);
+                icon.setPadding(0, 0, 0, 0);
+                icon.setTag(R.id.lt_shape, null);
+            }
+            return;
+        }
+        final int radiusDp = position % 2 == 0 ? 14 : 20;
+        if (Integer.valueOf(radiusDp).equals(icon.getTag(R.id.lt_shape))) {
+            return;
+        }
+        final Context context = icon.getContext();
+        final GradientDrawable chip = new GradientDrawable();
+        chip.setCornerRadius(LightningHomeStyle.dp(context, radiusDp));
+        chip.setColor(palette.container);
+        icon.setBackground(chip);
+        icon.setImageTintList(ColorStateList.valueOf(palette.onContainer));
+        icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        final int size = Math.round(LightningHomeStyle.dp(context, 40));
+        final int pad = Math.round(LightningHomeStyle.dp(context, 9.5f));
+        final ViewGroup.LayoutParams params = icon.getLayoutParams();
+        if (params != null && (params.width != size || params.height != size)) {
+            params.width = size;
+            params.height = size;
+            icon.setLayoutParams(params);
+        }
+        icon.setMaxWidth(size);
+        icon.setMaxHeight(size);
+        icon.setPadding(pad, pad, pad, pad);
+        icon.setTag(R.id.lt_shape, radiusDp);
+    }
+
+    private static boolean isMulticolor(Drawable drawable) {
+        final Drawable.ConstantState state = drawable.getConstantState();
+        if (state != null) {
+            final Boolean cached = MULTICOLOR.get(state);
+            if (cached != null) {
+                return cached;
+            }
+        }
+        if (state == null) {
+            return false;
+        }
+        final int size = 48;
+        final Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        try {
+            final Drawable copy = state.newDrawable().mutate();
+            copy.setBounds(0, 0, size, size);
+            copy.draw(new Canvas(bitmap));
+        } catch (RuntimeException e) {
+            bitmap.recycle();
+            MULTICOLOR.put(state, false);
+            return false;
+        }
+        final Map<Integer, Integer> counts = new HashMap<>();
+        int opaque = 0;
+        for (int y = 0; y < size; y++) {
+            for (int x = 0; x < size; x++) {
+                final int pixel = bitmap.getPixel(x, y);
+                if (Color.alpha(pixel) == 255) {
+                    opaque++;
+                    counts.merge(pixel & 0xF0F0F0, 1, Integer::sum);
+                }
+            }
+        }
+        bitmap.recycle();
+        int major = 0;
+        for (int count : counts.values()) {
+            if (opaque > 0 && count * 20 >= opaque) {
+                major++;
+            }
+        }
+        final boolean result = major > 1;
+        MULTICOLOR.put(state, result);
+        return result;
+    }
+
+    private static void styleSwitch(MaterialSwitch view, Palette palette) {
+        if (view.getTag(R.id.lt_shape) != null) {
+            return;
+        }
+        view.setTrackTintList(new ColorStateList(SWITCH_STATES,
+                new int[] {palette.accent, palette.containerHigh}));
+        view.setTrackDecorationTintList(new ColorStateList(SWITCH_STATES,
+                new int[] {palette.accent, palette.outline}));
+        view.setThumbTintList(new ColorStateList(SWITCH_STATES,
+                new int[] {palette.onAccent, palette.outline}));
+        view.setThumbIconTintList(new ColorStateList(SWITCH_STATES,
+                new int[] {palette.accent, palette.containerHigh}));
+        view.setTag(R.id.lt_shape, Boolean.TRUE);
     }
 
     private static final class Palette {
         final int container;
+        final int onContainer;
         final int accent;
+        final int onAccent;
         final int background;
+        final int containerHigh;
+        final int outline;
 
         Palette(Context context, LightningPages.Page page) {
             container = context.getColor(page.tone.container);
+            onContainer = context.getColor(page.tone.onContainer);
             accent = context.getColor(page.tone.accent);
+            onAccent = context.getColor(page.tone.onAccent);
             background = context.getColor(R.color.lt_bg);
+            containerHigh = context.getColor(R.color.lt_container_high);
+            outline = context.getColor(R.color.lt_outline);
         }
     }
 }
