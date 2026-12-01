@@ -3,7 +3,7 @@
     SPDX-FileCopyrightText: 2026 LightningOS
     SPDX-License-Identifier: Apache-2.0
 -->
-<resources>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="lt_page_kicker">Settings</string>
     <string name="lt_page_back">Back</string>
     <string name="lt_page_network_title">Network &amp; internet</string>
@@ -38,4 +38,43 @@
     <string name="lt_page_safety_sub">Emergency SOS, medical info, alerts</string>
     <string name="lt_page_accessibility_title">Accessibility</string>
     <string name="lt_page_accessibility_sub">Display, interaction, audio</string>
+    <string name="lt_block_wifi">Wi‑Fi</string>
+    <string name="lt_block_mobile_data">Mobile data</string>
+    <string name="lt_block_airplane">Airplane</string>
+    <string name="lt_block_hotspot">Hotspot</string>
+    <string name="lt_block_on">On</string>
+    <string name="lt_block_off">Off</string>
+    <string name="lt_block_not_connected">Not connected</string>
+    <string name="lt_block_no_sim">No SIM</string>
+    <string name="lt_block_bluetooth">Bluetooth</string>
+    <string name="lt_block_usb">USB</string>
+    <string name="lt_block_usb_charging">Charging</string>
+    <string name="lt_block_cast">Cast</string>
+    <string name="lt_block_recent_apps">Recently opened</string>
+    <string name="lt_block_ring">Ring</string>
+    <string name="lt_block_vibrate">Vibrate</string>
+    <string name="lt_block_mute">Mute</string>
+    <string name="lt_block_brightness">Brightness</string>
+    <string name="lt_block_brightness_level">Brightness level</string>
+    <string name="lt_block_appearance">Appearance</string>
+    <string name="lt_block_light">Light</string>
+    <string name="lt_block_auto">Auto</string>
+    <string name="lt_block_dark">Dark</string>
+    <string name="lt_block_battery">Battery</string>
+    <string name="lt_block_storage_total">used of <xliff:g id="total">%1$s</xliff:g></string>
+    <string name="lt_block_storage_system">System</string>
+    <string name="lt_block_storage_apps">Apps</string>
+    <string name="lt_block_storage_media">Media</string>
+    <string name="lt_block_use_location">Use location</string>
+    <string name="lt_block_dnd">Do Not Disturb</string>
+    <string name="lt_block_sleeping">Sleeping</string>
+    <string name="lt_block_not_set">Not set</string>
+    <string name="lt_block_create">Create</string>
+    <string name="lt_block_create_summary">Your own mode</string>
+    <string name="lt_block_emergency_info">Emergency info</string>
+    <string name="lt_block_emergency_sos">Emergency SOS</string>
+    <string name="lt_block_alerts">Alerts</string>
+    <string name="lt_block_open">Open</string>
+    <string name="lt_block_wireless">Wireless</string>
+    <string name="lt_block_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
 </resources>
