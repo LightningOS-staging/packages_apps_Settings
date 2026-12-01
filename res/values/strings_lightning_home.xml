@@ -28,4 +28,6 @@
     <string name="lt_group_system">System</string>
     <string name="lt_group_security">Security</string>
     <string name="lt_group_support">Support</string>
+    <string name="lt_banner_thunderbolt_title" translatable="false">Thunderbolt</string>
+    <string name="lt_banner_thunderbolt_summary">Customise how LightningOS looks and feels</string>
 </resources>
