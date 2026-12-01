@@ -31,7 +31,6 @@ import android.net.Uri;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.Bundle;
-import android.os.SELinux;
 import android.os.SystemClock;
 import android.os.SystemProperties;
 import android.provider.Settings;
@@ -427,6 +426,17 @@ public class LightningAboutFragment extends Fragment {
         applySelinuxPill(root);
     }
 
+    private boolean isSelinuxEnforcing() {
+        final java.io.File enforce = new java.io.File("/sys/fs/selinux/enforce");
+        try (java.io.BufferedReader reader =
+                     new java.io.BufferedReader(new java.io.FileReader(enforce))) {
+            final String value = reader.readLine();
+            return Integer.parseInt(value.trim()) == 1;
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     private void applySelinuxPill(View root) {
         final TextView pill = root.findViewById(R.id.selinux_status);
         if (pill == null) {
@@ -434,7 +444,7 @@ public class LightningAboutFragment extends Fragment {
         }
         final boolean enforcing;
         try {
-            enforcing = SELinux.isSELinuxEnforced();
+            enforcing = isSelinuxEnforcing();
         } catch (RuntimeException e) {
             Log.w(TAG, "SELinux status unavailable", e);
             pill.setText(getString(R.string.device_info_default));
