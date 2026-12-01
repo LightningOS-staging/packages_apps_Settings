@@ -80,6 +80,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     private boolean mIsEmbeddingActivityEnabled;
     private TopLevelHighlightMixin mHighlightMixin;
     private int mPaddingHorizontal;
+    private LightningTileSummaries mTileSummaries;
     private boolean mScrollNeeded = true;
     private boolean mFirstStarted = true;
     private ActivityEmbeddingController mActivityEmbeddingController;
@@ -186,6 +187,24 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             mActivityEmbeddingController = ActivityEmbeddingController.getInstance(getActivity());
         }
         return mActivityEmbeddingController.isActivityEmbedded(getActivity());
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (mTileSummaries == null) {
+            mTileSummaries = new LightningTileSummaries(this);
+        }
+        mTileSummaries.refresh();
+    }
+
+    @Override
+    public void onDestroy() {
+        if (mTileSummaries != null) {
+            mTileSummaries.release();
+            mTileSummaries = null;
+        }
+        super.onDestroy();
     }
 
     @Override
