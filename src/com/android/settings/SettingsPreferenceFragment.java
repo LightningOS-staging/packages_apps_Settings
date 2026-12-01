@@ -54,6 +54,7 @@ import com.android.settings.flags.Flags;
 import com.android.settings.restriction.UserRestrictionBindingHelper;
 import com.android.settings.support.actionbar.HelpResourceProvider;
 import com.android.settings.widget.HighlightablePreferenceGroupAdapter;
+import com.android.settings.widget.LightningPageStyler;
 import com.android.settings.widget.LoadingViewController;
 import com.android.settingslib.CustomDialogPreferenceCompat;
 import com.android.settingslib.CustomEditTextPreferenceCompat;
@@ -176,6 +177,7 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
         if (isThunderboltPage()) {
             ThunderboltSubPageStyler.attach(this);
         }
+        LightningPageStyler.attach(this);
         return root;
     }
 

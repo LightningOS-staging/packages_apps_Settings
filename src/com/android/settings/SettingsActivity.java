@@ -66,6 +66,7 @@ import com.android.settings.homepage.TopLevelSettings;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.password.PasswordUtils;
 import com.android.settings.wfd.WifiDisplaySettings;
+import com.android.settings.widget.LightningPageStyler;
 import com.android.settings.widget.SettingsMainSwitchBar;
 import com.android.settingslib.core.instrumentation.Instrumentable;
 import com.android.settingslib.core.instrumentation.SharedPreferencesLogger;
@@ -487,6 +488,11 @@ public class SettingsActivity extends SettingsBaseActivity
     @VisibleForTesting
     public String getInitialFragmentName(Intent intent) {
         return intent.getStringExtra(EXTRA_SHOW_FRAGMENT);
+    }
+
+    @Override
+    protected boolean isToolbarEnabled() {
+        return !LightningPageStyler.hasPage(getInitialFragmentName(getIntent()));
     }
 
     /** Returns the arguments to initial fragment that the activity will launch. */
