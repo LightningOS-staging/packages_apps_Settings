@@ -57,6 +57,10 @@ public class HomepagePreference extends Preference implements
     public void onBindViewHolder(PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
         mHelper.onBindViewHolder(holder);
+        bindLightningStyle(holder);
+    }
+
+    protected void bindLightningStyle(PreferenceViewHolder holder) {
         LightningHomeStyle.bindRow(this, holder);
     }
 

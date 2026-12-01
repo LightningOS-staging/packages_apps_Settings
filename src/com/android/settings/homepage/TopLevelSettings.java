@@ -43,7 +43,9 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
+import androidx.preference.PreferenceGroupAdapter;
 import androidx.preference.PreferenceScreen;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.window.embedding.ActivityEmbeddingController;
 
@@ -60,6 +62,7 @@ import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.support.SupportPreferenceController;
 import com.android.settings.utils.ContextUtilsKt;
 import com.android.settings.utils.DesktopSettingsUtils;
+import com.android.settings.widget.HomeTilePreference;
 import com.android.settings.widget.HomepagePreference;
 import com.android.settings.widget.HomepagePreferenceLayoutHelper.HomepagePreferenceLayout;
 import com.android.settingslib.core.instrumentation.Instrumentable;
@@ -341,6 +344,26 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             }
         });
         return recyclerView;
+    }
+
+    @Override
+    public RecyclerView.LayoutManager onCreateLayoutManager() {
+        final GridLayoutManager manager = new GridLayoutManager(getContext(), 2);
+        manager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+            @Override
+            public int getSpanSize(int position) {
+                final RecyclerView list = getListView();
+                final RecyclerView.Adapter<?> adapter = list != null ? list.getAdapter() : null;
+                if (adapter instanceof PreferenceGroupAdapter
+                        && position < adapter.getItemCount()
+                        && ((PreferenceGroupAdapter) adapter).getItem(position)
+                                instanceof HomeTilePreference) {
+                    return 1;
+                }
+                return 2;
+            }
+        });
+        return manager;
     }
 
     /** Sets the horizontal padding */
