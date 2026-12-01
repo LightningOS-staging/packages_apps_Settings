@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 LightningOS
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <style name="LtLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingTop">18dp</item>
+        <item name="android:paddingBottom">9dp</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:fontFamily">roboto-flex</item>
+        <item name="android:fontVariationSettings">"'wght' 800"</item>
+        <item name="android:letterSpacing">0.15</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/lt_on_surface_variant</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="LtRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:minHeight">66dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingTop">13dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingBottom">13dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">@drawable/lt_row_middle</item>
+    </style>
+
+    <style name="LtRowIcon">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:padding">9.5dp</item>
+        <item name="android:layout_marginEnd">14dp</item>
+        <item name="android:background">@drawable/lt_round_14</item>
+        <item name="android:backgroundTint">@color/lt_about</item>
+        <item name="android:tint">@color/lt_about_on</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="LtRowIcon.Round">
+        <item name="android:background">@drawable/lt_round_20</item>
+    </style>
+
+    <style name="LtRowTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">roboto-flex</item>
+        <item name="android:fontVariationSettings">"'wght' 620"</item>
+        <item name="android:textColor">@color/lt_on_surface</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="LtRowSub">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">roboto-flex</item>
+        <item name="android:textColor">@color/lt_on_surface_variant</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="LtRowSub.Mono">
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+    <style name="LtRowValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:maxWidth">190dp</item>
+        <item name="android:gravity">end</item>
+        <item name="android:fontFamily">roboto-flex</item>
+        <item name="android:fontVariationSettings">"'wght' 650"</item>
+        <item name="android:textColor">@color/lt_on_surface_variant</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="LtTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_margin">2dp</item>
+        <item name="android:minHeight">72dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">@drawable/lt_row_middle</item>
+    </style>
+
+    <style name="LtTileIcon">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:padding">9.5dp</item>
+        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:background">@drawable/lt_round_14</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="LtTileLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">roboto-flex</item>
+        <item name="android:fontVariationSettings">"'wght' 800"</item>
+        <item name="android:letterSpacing">0.13</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/lt_on_surface_variant</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="LtTileValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">roboto-flex</item>
+        <item name="android:fontVariationSettings">"'wght' 680"</item>
+        <item name="android:textColor">@color/lt_on_surface</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+</resources>

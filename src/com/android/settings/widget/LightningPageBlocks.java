@@ -121,12 +121,17 @@ final class LightningPageBlocks {
     static void prepare(PreferenceScreen screen, LightningPages.Page page) {
         if (page.id.equals("battery") || page.id.equals("storage")) {
             hideProgressHeaders(screen);
+            hide(screen, "battery_header");
         }
         if (page.id.equals("apps")) {
             final Preference recent = screen.findPreference("recent_apps_category");
             if (recent != null) {
                 recent.setTitle(null);
             }
+        }
+        if (page.id.equals("moreinfo")) {
+            hide(screen, "lightning_logo");
+            hide(screen, "build_number");
         }
     }
 
@@ -154,6 +159,13 @@ final class LightningPageBlocks {
                     child.setVisible(false);
                 }
             }
+        }
+    }
+
+    private static void hide(PreferenceScreen screen, String key) {
+        final Preference preference = screen.findPreference(key);
+        if (preference != null) {
+            preference.setVisible(false);
         }
     }
 
@@ -194,6 +206,9 @@ final class LightningPageBlocks {
                 break;
             case "safety":
                 buildSafety();
+                break;
+            case "moreinfo":
+                buildBuildNumber();
                 break;
             default:
                 break;
@@ -644,6 +659,72 @@ final class LightningPageBlocks {
                 str(R.string.lt_block_wireless), false,
                 () -> clickPreference("app_and_notif_cell_broadcast_settings")));
         cards(cards);
+    }
+
+    private int mBuildTaps;
+
+    private void buildBuildNumber() {
+        final LinearLayout card = new LinearLayout(mContext);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(18), dp(18), dp(18), dp(18));
+        card.setBackground(pressable(shape(mAccent, 32, 32, 32, 32)));
+        final LinearLayout top = new LinearLayout(mContext);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        final LinearLayout texts = new LinearLayout(mContext);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        final TextView label = text(str(R.string.lt_block_build_number), 11, 800, mOnAccent);
+        label.setAllCaps(true);
+        label.setLetterSpacing(0.14f);
+        label.setAlpha(0.75f);
+        texts.addView(label);
+        final TextView value = text(android.os.Build.DISPLAY, 21, 720, mOnAccent);
+        value.setTypeface(Typeface.MONOSPACE);
+        final LinearLayout.LayoutParams valueParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        valueParams.topMargin = dp(2);
+        texts.addView(value, valueParams);
+        top.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT,
+                1f));
+        final ImageView glyph = icon(mBuildTaps >= 7 ? R.drawable.ic_lt_developer_mode
+                : R.drawable.ic_lt_touch_app, 28, mOnAccent);
+        top.addView(glyph);
+        card.addView(top);
+        final LinearLayout dots = new LinearLayout(mContext);
+        dots.setOrientation(LinearLayout.HORIZONTAL);
+        final int idle = (mOnAccent & 0x00FFFFFF) | 0x4D000000;
+        for (int i = 0; i < 7; i++) {
+            final View dot = new View(mContext);
+            dot.setBackground(shape(i < mBuildTaps ? mOnAccent : idle, 5, 5, 5, 5));
+            final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(28), dp(10));
+            if (i < 6) {
+                params.setMarginEnd(dp(6));
+            }
+            dots.addView(dot, params);
+        }
+        final LinearLayout.LayoutParams dotsParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        dotsParams.topMargin = dp(12);
+        card.addView(dots, dotsParams);
+        final String hint = mBuildTaps >= 7 ? str(R.string.lt_block_build_done)
+                : mBuildTaps == 0 ? str(R.string.lt_block_build_hint)
+                        : mContext.getString(R.string.lt_block_build_left, 7 - mBuildTaps);
+        final TextView hintView = text(hint, 13, 650, mOnAccent);
+        final LinearLayout.LayoutParams hintParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        hintParams.topMargin = dp(12);
+        card.addView(hintView, hintParams);
+        card.setClickable(true);
+        card.setFocusable(true);
+        card.setContentDescription(TextUtils.concat(label.getText(), ", ", value.getText()));
+        card.setOnClickListener(v -> {
+            final Preference preference = mScreen.findPreference("build_number");
+            if (preference != null) {
+                preference.performClick();
+            }
+            mBuildTaps = Math.min(7, mBuildTaps + 1);
+            build();
+        });
+        mContainer.addView(card, blockParams());
     }
 
     private void buildSound() {

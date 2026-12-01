@@ -77,4 +77,16 @@
     <string name="lt_block_open">Open</string>
     <string name="lt_block_wireless">Wireless</string>
     <string name="lt_block_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="lt_about_kicker">System</string>
+    <string name="lt_about_title">About phone</string>
+    <string name="lt_about_sub">This device</string>
+    <string name="lt_about_brand" translatable="false">LightningOS</string>
+    <string name="lt_about_more_sub">IMEI, phone numbers, legal and more</string>
+    <string name="lt_moreinfo_title">More info</string>
+    <string name="lt_moreinfo_sub">About phone</string>
+    <string name="lt_moreinfo_kicker">About phone</string>
+    <string name="lt_block_build_number">Build number</string>
+    <string name="lt_block_build_hint">Tap 7 times to unlock developer options</string>
+    <string name="lt_block_build_left"><xliff:g id="count">%1$d</xliff:g> more taps to go</string>
+    <string name="lt_block_build_done">You are now a developer!</string>
 </resources>
