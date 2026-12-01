@@ -20,6 +20,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -27,6 +28,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
+import androidx.preference.PreferenceGroupAdapter;
 import androidx.preference.PreferenceScreen;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -45,6 +47,9 @@ public final class LightningPageStyler {
 
     private static final Map<Drawable.ConstantState, Boolean> MULTICOLOR =
             new WeakHashMap<>();
+
+    private static final String[] SKIPPED_ROWS = {"Footer", "Illustration", "TopIntro",
+            "MainSwitch", "Banner", "Spacer", "LayoutPreference", "Header"};
 
     private LightningPageStyler() {}
 
@@ -81,6 +86,15 @@ public final class LightningPageStyler {
                     public void onChildViewDetachedFromWindow(@NonNull View view) {
                     }
                 });
+        list.addItemDecoration(new RecyclerView.ItemDecoration() {
+            @Override
+            public void onDraw(@NonNull Canvas canvas, @NonNull RecyclerView parent,
+                    @NonNull RecyclerView.State state) {
+                for (int i = 0; i < parent.getChildCount(); i++) {
+                    style(parent, parent.getChildAt(i), palette);
+                }
+            }
+        });
         list.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
             @Override
             public boolean onPreDraw() {
@@ -162,6 +176,7 @@ public final class LightningPageStyler {
         if (view.findViewById(R.id.lt_page_back) != null) {
             return;
         }
+        styleRow(list, view, palette);
         final View iconView = view.findViewById(android.R.id.icon);
         if (iconView instanceof ImageView && iconView.getVisibility() == View.VISIBLE) {
             styleIcon((ImageView) iconView, list.getChildAdapterPosition(view), palette);
@@ -172,6 +187,51 @@ public final class LightningPageStyler {
         }
         if (switchView instanceof MaterialSwitch) {
             styleSwitch((MaterialSwitch) switchView, palette);
+        }
+    }
+
+    private static boolean isCardRow(@Nullable Preference preference) {
+        if (preference == null || preference instanceof PreferenceCategory
+                || preference instanceof LightningPageHeaderPreference) {
+            return false;
+        }
+        final String name = preference.getClass().getSimpleName();
+        for (String skip : SKIPPED_ROWS) {
+            if (name.contains(skip)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static void styleRow(RecyclerView list, View view, Palette palette) {
+        if (view instanceof LightningCardFrame
+                || !(list.getAdapter() instanceof PreferenceGroupAdapter)) {
+            return;
+        }
+        final PreferenceGroupAdapter adapter = (PreferenceGroupAdapter) list.getAdapter();
+        final int position = list.getChildAdapterPosition(view);
+        if (position < 0 || position >= adapter.getItemCount()
+                || !isCardRow(adapter.getItem(position))) {
+            return;
+        }
+        final Context context = view.getContext();
+        final int side = context.getResources().getDimensionPixelSize(R.dimen.lt_screen_margin);
+        final int inner = Math.round(LightningHomeStyle.dp(context, 14));
+        final ViewGroup.LayoutParams params = view.getLayoutParams();
+        if (params instanceof ViewGroup.MarginLayoutParams) {
+            final ViewGroup.MarginLayoutParams margins = (ViewGroup.MarginLayoutParams) params;
+            if (margins.getMarginStart() != side || margins.getMarginEnd() != side) {
+                margins.setMarginStart(side);
+                margins.setMarginEnd(side);
+                view.setLayoutParams(margins);
+            }
+        }
+        final boolean plainRow = view.getClass().getSimpleName().equals("DrawableStateLinearLayout")
+                || (view instanceof LinearLayout
+                        && view.findViewById(android.R.id.icon_frame) != null);
+        if (plainRow && (view.getPaddingStart() != inner || view.getPaddingEnd() != inner)) {
+            view.setPaddingRelative(inner, view.getPaddingTop(), inner, view.getPaddingBottom());
         }
     }
 
