@@ -427,6 +427,21 @@ public class LightningAboutFragment extends Fragment {
         applySelinuxPill(root);
     }
 
+    private boolean isSelinuxEnforcing() {
+        final java.io.File enforce = new java.io.File("/sys/fs/selinux/enforce");
+        try (java.io.BufferedReader reader =
+                     new java.io.BufferedReader(new java.io.FileReader(enforce))) {
+            final String value = reader.readLine();
+            if (value != null) {
+                return "1".equals(value.trim());
+            }
+        } catch (java.io.IOException | RuntimeException e) {
+            Log.w(TAG, "SELinux enforce node unreadable", e);
+        }
+        return SELinux.isSELinuxEnforced();
+    }
+
+
     private void applySelinuxPill(View root) {
         final TextView pill = root.findViewById(R.id.selinux_status);
         if (pill == null) {
@@ -434,7 +449,7 @@ public class LightningAboutFragment extends Fragment {
         }
         final boolean enforcing;
         try {
-            enforcing = SELinux.isSELinuxEnforced();
+            enforcing = isSelinuxEnforcing();
         } catch (RuntimeException e) {
             Log.w(TAG, "SELinux status unavailable", e);
             pill.setText(getString(R.string.device_info_default));
