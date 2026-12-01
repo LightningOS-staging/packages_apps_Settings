@@ -11,6 +11,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
@@ -105,5 +106,53 @@ public final class LightningHomeStyle {
                 last ? 0 : context.getResources().getDimensionPixelSize(R.dimen.lt_row_gap));
         final LightningPalette.Entry entry = LightningPalette.forHomeKey(preference.getKey());
         bindIcon(preference, holder, entry, entry.tone.container, entry.tone.onContainer);
+    }
+
+    public static void bindTile(Preference preference, PreferenceViewHolder holder,
+            CharSequence liveSummary) {
+        final View card = holder.findViewById(R.id.lt_card);
+        if (card == null) {
+            return;
+        }
+        final Context context = preference.getContext();
+        final int index = position(preference)[0];
+        final float big = dp(context, 32);
+        final float small = dp(context, 12);
+        final float[] radii;
+        switch (index % 4) {
+            case 0:
+                radii = LightningPalette.radii(big, big, small, big);
+                break;
+            case 1:
+                radii = LightningPalette.radii(big, big, big, small);
+                break;
+            case 2:
+                radii = LightningPalette.radii(small, big, big, big);
+                break;
+            default:
+                radii = LightningPalette.radii(big, small, big, big);
+                break;
+        }
+        final LightningPalette.Entry entry = LightningPalette.forHomeKey(preference.getKey());
+        card.setBackground(card(context, context.getColor(entry.tone.container), radii));
+        final int margin = context.getResources().getDimensionPixelSize(R.dimen.lt_screen_margin);
+        final int half = Math.round(dp(context, 4));
+        final boolean left = index % 2 == 0;
+        setFramePadding(holder.itemView, left ? margin : half, 0, left ? half : margin,
+                Math.round(dp(context, 8)));
+        bindIcon(preference, holder, entry, entry.tone.accent, entry.tone.onAccent);
+        final int onContainer = context.getColor(entry.tone.onContainer);
+        final TextView title = (TextView) holder.findViewById(android.R.id.title);
+        if (title != null) {
+            title.setTextColor(onContainer);
+        }
+        final TextView summary = (TextView) holder.findViewById(android.R.id.summary);
+        if (summary != null) {
+            summary.setTextColor(onContainer);
+            if (liveSummary != null && liveSummary.length() > 0) {
+                summary.setText(liveSummary);
+                summary.setVisibility(View.VISIBLE);
+            }
+        }
     }
 }
