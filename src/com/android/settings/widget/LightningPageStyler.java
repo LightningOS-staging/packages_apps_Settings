@@ -11,17 +11,20 @@ import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.AdaptiveIconDrawable;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -40,6 +43,7 @@ import com.google.android.material.slider.Slider;
 
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -56,6 +60,7 @@ public final class LightningPageStyler {
             new WeakHashMap<>();
 
     private static final String CHEVRON = "lt_chevron";
+    private static final String UPDATE_CHIP = "lt_update_chip";
 
     private static final String[] SKIPPED_ROWS = {"Footer", "Illustration", "TopIntro",
             "MainSwitch", "Banner", "Spacer", "LayoutPreference", "Header", "LightningBlock"};
@@ -227,6 +232,9 @@ public final class LightningPageStyler {
         }
         styleRow(list, view, palette);
         styleChevron(list, view, palette);
+        if (palette.pageId.equals("system")) {
+            styleUpdateChip(list, view, palette);
+        }
         final View iconView = view.findViewById(android.R.id.icon);
         if (iconView instanceof ImageView && iconView.getVisibility() == View.VISIBLE) {
             styleIcon((ImageView) iconView, list.getChildAdapterPosition(view), palette);
@@ -341,6 +349,52 @@ public final class LightningPageStyler {
         if (wanted && frame.getVisibility() != View.VISIBLE) {
             frame.setVisibility(View.VISIBLE);
         }
+    }
+
+    private static void styleUpdateChip(RecyclerView list, View view, Palette palette) {
+        if (!(list.getAdapter() instanceof PreferenceGroupAdapter)) {
+            return;
+        }
+        final int position = list.getChildAdapterPosition(view);
+        final PreferenceGroupAdapter adapter = (PreferenceGroupAdapter) list.getAdapter();
+        if (position < 0 || position >= adapter.getItemCount()) {
+            return;
+        }
+        final Preference preference = adapter.getItem(position);
+        final View frameView = view.findViewById(android.R.id.widget_frame);
+        final CharSequence summary = preference.getSummary();
+        if (!(frameView instanceof ViewGroup) || summary == null
+                || !summary.toString().toLowerCase(Locale.ROOT).contains("up to date")) {
+            return;
+        }
+        final ViewGroup frame = (ViewGroup) frameView;
+        for (int i = 0; i < frame.getChildCount(); i++) {
+            final View child = frame.getChildAt(i);
+            if (CHEVRON.equals(child.getTag())) {
+                frame.removeView(child);
+                i--;
+            } else if (UPDATE_CHIP.equals(child.getTag())) {
+                return;
+            }
+        }
+        final Context context = view.getContext();
+        final TextView chip = new TextView(context);
+        chip.setText(R.string.lt_block_up_to_date);
+        chip.setTag(UPDATE_CHIP);
+        chip.setTextSize(13);
+        chip.setTypeface(Typeface.create("roboto-flex", Typeface.NORMAL));
+        chip.setFontVariationSettings("'wght' 750");
+        chip.setTextColor(palette.onAccent);
+        chip.setGravity(Gravity.CENTER);
+        final int pad = Math.round(LightningHomeStyle.dp(context, 12));
+        chip.setPadding(pad, 0, pad, 0);
+        final GradientDrawable shape = new GradientDrawable();
+        shape.setColor(palette.accent);
+        shape.setCornerRadius(LightningHomeStyle.dp(context, 15));
+        chip.setBackground(shape);
+        frame.addView(chip, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                Math.round(LightningHomeStyle.dp(context, 30))));
+        frame.setVisibility(View.VISIBLE);
     }
 
     private static void styleIcon(ImageView icon, int position, Palette palette) {
@@ -458,6 +512,7 @@ public final class LightningPageStyler {
     }
 
     private static final class Palette {
+        final String pageId;
         final int container;
         final int onContainer;
         final int accent;
@@ -468,6 +523,7 @@ public final class LightningPageStyler {
         final int outline;
 
         Palette(Context context, LightningPages.Page page) {
+            pageId = page.id;
             container = context.getColor(page.tone.container);
             onContainer = context.getColor(page.tone.onContainer);
             accent = context.getColor(page.tone.accent);
