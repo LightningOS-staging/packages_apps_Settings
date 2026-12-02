@@ -5,14 +5,28 @@
 
 package com.android.settings.widget;
 
+import android.content.Context;
+import android.view.ViewGroup;
+
 import androidx.annotation.Nullable;
+import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
+
+import com.lightning.thunderbolt.ThunderboltPages;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public final class LightningPages {
+
+    public interface Extension {
+        void prepare(PreferenceScreen screen, Page page);
+
+        void maintain(PreferenceScreen screen, Page page);
+
+        void build(Context context, Page page, PreferenceScreen screen, ViewGroup container);
+    }
 
     public static final class Page {
         public final String id;
@@ -22,11 +36,19 @@ public final class LightningPages {
         public final int title;
         public final int summary;
         public final int kicker;
+        @Nullable
+        public final Extension extension;
 
         Page(String id, LightningPalette.Tone tone, int shape, int icon, int title,
                 int summary, int kicker) {
+            this(id, tone, shape, icon, title, summary, kicker, null);
+        }
+
+        public Page(String id, LightningPalette.Tone tone, int shape, int icon, int title,
+                int summary, int kicker, @Nullable Extension extension) {
             this.id = id;
             this.kicker = kicker;
+            this.extension = extension;
             this.tone = tone;
             this.shape = shape;
             this.icon = icon;
@@ -123,6 +145,10 @@ public final class LightningPages {
                 R.string.lt_moreinfo_kicker);
     }
 
+    static {
+        ThunderboltPages.registerAll();
+    }
+
     private static LightningPalette.Tone sLastTone = LightningPalette.SYSTEM;
 
     private LightningPages() {}
@@ -146,6 +172,10 @@ public final class LightningPages {
     private static void put(String id, String fragment, LightningPalette.Tone tone, int shape,
             int icon, int title, int summary, int kicker) {
         PAGES.put(fragment, new Page(id, tone, shape, icon, title, summary, kicker));
+    }
+
+    public static void register(String fragment, Page page) {
+        PAGES.put(fragment, page);
     }
 
     @Nullable
