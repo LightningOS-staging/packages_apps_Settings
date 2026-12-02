@@ -61,9 +61,11 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 
+import com.android.internal.widget.LockPatternUtils;
 import com.android.settings.R;
 import com.android.settingslib.fuelgauge.BatteryStatus;
 import com.android.settingslib.widget.UsageProgressBarPreference;
@@ -81,6 +83,8 @@ final class LightningPageBlocks {
     private static final long REFRESH_DELAY = 700;
     static final String BLOCK_BRIGHTNESS = "brightness";
     static final String BLOCK_APPEARANCE = "appearance";
+    static final String BLOCK_VOLUME = "volume";
+    static final String BLOCK_LINKS = "links";
 
     private final Context mContext;
     private final LightningPages.Page mPage;
@@ -140,6 +144,18 @@ final class LightningPageBlocks {
         if (page.id.equals("moreinfo")) {
             hide(screen, "lightning_logo");
             hide(screen, "build_number");
+            hide(screen, "legal_container");
+            hide(screen, "radio_info_settings");
+            appendBlock(screen, page, BLOCK_LINKS);
+        }
+        if (page.id.equals("sound")) {
+            for (String key : VOLUME_KEYS) {
+                hide(screen, key);
+            }
+            insertBlock(screen, "volume_controls_category", page, BLOCK_VOLUME);
+        }
+        if (page.id.equals("security")) {
+            addSecurityRows(screen);
         }
     }
 
@@ -167,7 +183,77 @@ final class LightningPageBlocks {
         }
     }
 
+    private static final String[] VOLUME_KEYS = {"media_volume", "call_volume",
+            "separate_ring_volume", "ring_volume", "notification_volume", "alarm_volume"};
+
+    private static void appendBlock(PreferenceScreen screen, LightningPages.Page page,
+            String block) {
+        final String key = "lt_block_" + block;
+        if (screen.findPreference(key) != null) {
+            return;
+        }
+        int highest = 0;
+        for (int i = 0; i < screen.getPreferenceCount(); i++) {
+            final int order = screen.getPreference(i).getOrder();
+            if (order != Preference.DEFAULT_ORDER && order > highest) {
+                highest = order;
+            }
+        }
+        final LightningBlockPreference preference =
+                new LightningBlockPreference(screen.getContext(), page, block);
+        preference.setKey(key);
+        preference.setOrder(Math.min(highest, 1_000_000) + 1);
+        screen.addPreference(preference);
+    }
+
+    private static void addSecurityRows(PreferenceScreen screen) {
+        if (screen.findPreference("lt_privacy_category") != null) {
+            return;
+        }
+        final Context context = screen.getContext();
+        final PreferenceCategory privacy = new PreferenceCategory(context);
+        privacy.setKey("lt_privacy_category");
+        privacy.setTitle(R.string.lt_page_privacy_category);
+        privacy.setOrder(1_000_001);
+        screen.addPreference(privacy);
+        final Preference controls = new Preference(context);
+        controls.setKey("lt_privacy_controls");
+        controls.setTitle(R.string.lt_page_privacy_controls);
+        controls.setSummary(R.string.lt_page_privacy_controls_summary);
+        controls.setIcon(R.drawable.ic_lt_tune);
+        controls.setFragment("com.android.settings.privacy.PrivacyControlsFragment");
+        privacy.addPreference(controls);
+        final Preference dashboard = new Preference(context);
+        dashboard.setKey("lt_privacy_dashboard");
+        dashboard.setTitle(R.string.lt_page_privacy_dashboard);
+        dashboard.setSummary(R.string.lt_page_privacy_dashboard_summary);
+        dashboard.setIcon(R.drawable.ic_lt_dashboard);
+        dashboard.setIntent(new Intent("android.intent.action.REVIEW_PERMISSION_USAGE"));
+        privacy.addPreference(dashboard);
+        final PreferenceCategory other = new PreferenceCategory(context);
+        other.setKey("lt_other_category");
+        other.setTitle(R.string.lt_page_other_category);
+        other.setOrder(1_000_002);
+        screen.addPreference(other);
+        final Preference more = new Preference(context);
+        more.setKey("lt_more_security");
+        more.setTitle(R.string.lt_page_more_security);
+        more.setSummary(R.string.lt_page_more_security_summary);
+        more.setIcon(R.drawable.ic_lt_more_horiz);
+        more.setIntent(new Intent("android.intent.action.SAFETY_CENTER"));
+        other.addPreference(more);
+    }
+
     static void maintain(PreferenceScreen screen, LightningPages.Page page) {
+        if (page.id.equals("sound")) {
+            for (String key : VOLUME_KEYS) {
+                hide(screen, key);
+            }
+        }
+        if (page.id.equals("moreinfo")) {
+            hide(screen, "legal_container");
+            hide(screen, "radio_info_settings");
+        }
         if (!page.id.equals("apps")) {
             return;
         }
@@ -185,7 +271,7 @@ final class LightningPageBlocks {
 
     private static void hide(PreferenceScreen screen, String key) {
         final Preference preference = screen.findPreference(key);
-        if (preference != null) {
+        if (preference != null && preference.isVisible()) {
             preference.setVisible(false);
         }
     }
@@ -227,6 +313,9 @@ final class LightningPageBlocks {
                 break;
             case "moreinfo":
                 buildBuildNumber();
+                break;
+            case "security":
+                buildSecurity();
                 break;
             default:
                 break;
@@ -745,6 +834,118 @@ final class LightningPageBlocks {
         mContainer.addView(card, blockParams());
     }
 
+    private void buildVolume() {
+        final AudioManager audio = mContext.getSystemService(AudioManager.class);
+        if (audio == null) {
+            return;
+        }
+        label(R.string.lt_block_volume);
+        final LinearLayout card = surfaceCard(16, 16);
+        final boolean silent = audio.getRingerModeInternal() != AudioManager.RINGER_MODE_NORMAL;
+        final int[][] streams = {
+                {AudioManager.STREAM_MUSIC, R.string.lt_block_volume_media,
+                        R.drawable.ic_lt_music_note},
+                {AudioManager.STREAM_VOICE_CALL, R.string.lt_block_volume_call,
+                        R.drawable.ic_lt_call},
+                {AudioManager.STREAM_RING, R.string.lt_block_ring, R.drawable.ic_lt_ring_volume},
+                {AudioManager.STREAM_NOTIFICATION, R.string.lt_block_volume_notification,
+                        R.drawable.ic_lt_notifications},
+                {AudioManager.STREAM_ALARM, R.string.lt_block_volume_alarm,
+                        R.drawable.ic_lt_alarm}};
+        for (int i = 0; i < streams.length; i++) {
+            final int stream = streams[i][0];
+            final boolean muted = silent && (stream == AudioManager.STREAM_RING
+                    || stream == AudioManager.STREAM_NOTIFICATION);
+            final int max = Math.max(1, audio.getStreamMaxVolume(stream));
+            final int min = audio.getStreamMinVolume(stream);
+            final float fraction = muted ? 0f : audio.getStreamVolume(stream) / (float) max;
+            final LinearLayout row = new LinearLayout(mContext);
+            row.setOrientation(LinearLayout.VERTICAL);
+            final LinearLayout header = new LinearLayout(mContext);
+            header.setOrientation(LinearLayout.HORIZONTAL);
+            header.setPadding(dp(4), 0, dp(4), dp(6));
+            header.addView(text(str(streams[i][1]), 14, 650, mOnSurface),
+                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            final TextView value = text(mContext.getString(R.string.lt_block_percent,
+                    Math.round(fraction * 100)), 14, 650, mOnVariant);
+            header.addView(value);
+            row.addView(header);
+            final LightningSlider slider = new LightningSlider(mContext);
+            slider.setColors(mContainerHigh, mAccent);
+            final Drawable glyph = mContext.getDrawable(streams[i][2]);
+            if (glyph != null) {
+                glyph.mutate().setTint(mOnAccent);
+                slider.setIcon(glyph);
+            }
+            slider.setFraction(fraction);
+            slider.setContentDescription(str(streams[i][1]));
+            slider.setEnabled(!muted);
+            row.setAlpha(muted ? 0.38f : 1f);
+            slider.setOnChangeListener((f, fromUser, finished) -> {
+                final int index = Math.max(min, Math.round(f * max));
+                audio.setStreamVolume(stream, index, 0);
+                value.setText(mContext.getString(R.string.lt_block_percent,
+                        Math.round(index * 100f / max)));
+            });
+            row.addView(slider, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
+            final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            if (i > 0) {
+                params.topMargin = dp(14);
+            }
+            card.addView(row, params);
+        }
+        mContainer.addView(card, blockParams());
+    }
+
+    private void buildLinks() {
+        final LinearLayout row = new LinearLayout(mContext);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        final String[] keys = {"legal_container", "radio_info_settings"};
+        final int[] titles = {R.string.lt_block_legal, R.string.lt_block_radio};
+        final int[] icons = {R.drawable.ic_lt_gavel, R.drawable.ic_lt_cell_tower};
+        for (int i = 0; i < keys.length; i++) {
+            final Preference target = mScreen.findPreference(keys[i]);
+            if (target == null) {
+                continue;
+            }
+            final boolean first = row.getChildCount() == 0;
+            final LinearLayout button = new LinearLayout(mContext);
+            button.setOrientation(LinearLayout.HORIZONTAL);
+            button.setGravity(Gravity.CENTER);
+            button.setBackground(pressable(shape(mContainerHigh, first ? 30 : 10,
+                    first ? 10 : 30, first ? 10 : 30, first ? 30 : 10)));
+            button.addView(icon(icons[i], 22, mOnSurface));
+            final TextView label = text(str(titles[i]), 15, 700, mOnSurface);
+            final LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            labelParams.setMarginStart(dp(8));
+            button.addView(label, labelParams);
+            button.setClickable(true);
+            button.setFocusable(true);
+            button.setContentDescription(label.getText());
+            button.setOnClickListener(v -> target.performClick());
+            final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(60), 1f);
+            if (!first) {
+                params.setMarginStart(dp(4));
+            }
+            row.addView(button, params);
+        }
+        if (row.getChildCount() > 0) {
+            mContainer.addView(row, blockParams());
+        }
+    }
+
+    private void buildSecurity() {
+        final LockPatternUtils lock = new LockPatternUtils(mContext);
+        final boolean secure = lock.isSecure(UserHandle.myUserId());
+        hero(R.string.lt_block_device_unlock, secure ? "0" : "1",
+                str(secure ? R.string.lt_block_secure_unit : R.string.lt_block_alerts_unit),
+                secure ? R.drawable.ic_lt_lock : R.drawable.ic_lt_lock_open, secure ? 1f : 0.2f,
+                str(secure ? R.string.lt_block_unlock_ready : R.string.lt_block_unlock_missing));
+    }
+
     private void buildSound() {
         final AudioManager audio = mContext.getSystemService(AudioManager.class);
         if (audio == null) {
@@ -771,6 +972,10 @@ final class LightningPageBlocks {
             buildBrightness();
         } else if (block.equals(BLOCK_APPEARANCE)) {
             buildAppearance();
+        } else if (block.equals(BLOCK_VOLUME)) {
+            buildVolume();
+        } else if (block.equals(BLOCK_LINKS)) {
+            buildLinks();
         }
         mContainer.setVisibility(mContainer.getChildCount() > 0 ? View.VISIBLE : View.GONE);
     }
