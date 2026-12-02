@@ -56,7 +56,7 @@ public final class LightningPageStyler {
             new WeakHashMap<>();
 
     private static final String[] SKIPPED_ROWS = {"Footer", "Illustration", "TopIntro",
-            "MainSwitch", "Banner", "Spacer", "LayoutPreference", "Header"};
+            "MainSwitch", "Banner", "Spacer", "LayoutPreference", "Header", "LightningBlock"};
 
     private LightningPageStyler() {}
 

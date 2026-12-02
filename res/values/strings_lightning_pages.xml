@@ -54,9 +54,7 @@
     <string name="lt_block_ring">Ring</string>
     <string name="lt_block_vibrate">Vibrate</string>
     <string name="lt_block_mute">Mute</string>
-    <string name="lt_block_brightness">Brightness</string>
     <string name="lt_block_brightness_level">Brightness level</string>
-    <string name="lt_block_appearance">Appearance</string>
     <string name="lt_block_light">Light</string>
     <string name="lt_block_auto">Auto</string>
     <string name="lt_block_dark">Dark</string>
