@@ -123,7 +123,18 @@ public final class LightningPages {
                 R.string.lt_moreinfo_kicker);
     }
 
+    private static LightningPalette.Tone sLastTone = LightningPalette.SYSTEM;
+
     private LightningPages() {}
+
+    static void setLastPage(Page page) {
+        sLastTone = page.tone;
+    }
+
+    static Page subPage() {
+        return new Page("sub", sLastTone, R.drawable.lt_shape_squircle, 0, 0, 0,
+                R.string.lt_page_kicker);
+    }
 
     private static void put(String fragment, LightningPalette.Tone tone, int shape, int icon,
             int title, int summary) {
