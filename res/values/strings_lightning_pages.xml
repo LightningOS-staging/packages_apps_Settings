@@ -87,4 +87,25 @@
     <string name="lt_block_build_hint">Tap 7 times to unlock developer options</string>
     <string name="lt_block_build_left"><xliff:g id="count">%1$d</xliff:g> more taps to go</string>
     <string name="lt_block_build_done">You are now a developer!</string>
+    <string name="lt_block_volume">Volume · audio plays on this phone</string>
+    <string name="lt_block_volume_media">Media</string>
+    <string name="lt_block_volume_call">Call</string>
+    <string name="lt_block_volume_notification">Notification</string>
+    <string name="lt_block_volume_alarm">Alarm</string>
+    <string name="lt_block_up_to_date">Up to date</string>
+    <string name="lt_block_legal">Legal info</string>
+    <string name="lt_block_radio">Radio info</string>
+    <string name="lt_block_device_unlock">Device unlock</string>
+    <string name="lt_block_alerts_unit">alert</string>
+    <string name="lt_block_secure_unit">alerts</string>
+    <string name="lt_block_unlock_missing">Set a PIN, pattern or password for added security</string>
+    <string name="lt_block_unlock_ready">Your screen lock protects this device</string>
+    <string name="lt_page_privacy_category">Privacy</string>
+    <string name="lt_page_privacy_controls">Privacy controls</string>
+    <string name="lt_page_privacy_controls_summary">Permissions, controls</string>
+    <string name="lt_page_privacy_dashboard">Privacy dashboard</string>
+    <string name="lt_page_privacy_dashboard_summary">Recent permission use by apps</string>
+    <string name="lt_page_other_category">Other settings</string>
+    <string name="lt_page_more_security">More security &amp; privacy</string>
+    <string name="lt_page_more_security_summary">Safety Center, autofill, notifications and more</string>
 </resources>
