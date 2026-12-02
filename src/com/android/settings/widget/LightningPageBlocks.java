@@ -125,6 +125,10 @@ final class LightningPageBlocks {
     }
 
     static void prepare(PreferenceScreen screen, LightningPages.Page page) {
+        if (page.extension != null) {
+            page.extension.prepare(screen, page);
+            return;
+        }
         if (page.id.equals("battery") || page.id.equals("storage")) {
             hideProgressHeaders(screen);
             hide(screen, "battery_header");
@@ -245,6 +249,10 @@ final class LightningPageBlocks {
     }
 
     static void maintain(PreferenceScreen screen, LightningPages.Page page) {
+        if (page.extension != null) {
+            page.extension.maintain(screen, page);
+            return;
+        }
         if (page.id.equals("sound")) {
             for (String key : VOLUME_KEYS) {
                 hide(screen, key);
@@ -318,6 +326,9 @@ final class LightningPageBlocks {
                 buildSecurity();
                 break;
             default:
+                if (mPage.extension != null) {
+                    mPage.extension.build(mContext, mPage, mScreen, mContainer);
+                }
                 break;
         }
         mContainer.setVisibility(mContainer.getChildCount() > 0 ? View.VISIBLE : View.GONE);

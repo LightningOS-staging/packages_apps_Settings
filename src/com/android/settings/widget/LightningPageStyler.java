@@ -144,8 +144,7 @@ public final class LightningPageStyler {
     }
 
     private static boolean isExcluded(String name) {
-        return name.startsWith("com.lightning.thunderbolt.")
-                || name.equals("com.android.settings.homepage.TopLevelSettings");
+        return name.equals("com.android.settings.homepage.TopLevelSettings");
     }
 
     private static void tintToolbar(PreferenceFragmentCompat fragment, Context context) {
