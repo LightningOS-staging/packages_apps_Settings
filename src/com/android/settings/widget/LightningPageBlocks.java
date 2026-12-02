@@ -79,6 +79,8 @@ final class LightningPageBlocks {
     private static final String TAG = "LightningPageBlocks";
     private static final long DAY = 24L * 60 * 60 * 1000;
     private static final long REFRESH_DELAY = 700;
+    static final String BLOCK_BRIGHTNESS = "brightness";
+    static final String BLOCK_APPEARANCE = "appearance";
 
     private final Context mContext;
     private final LightningPages.Page mPage;
@@ -123,6 +125,12 @@ final class LightningPageBlocks {
             hideProgressHeaders(screen);
             hide(screen, "battery_header");
         }
+        if (page.id.equals("display")) {
+            hide(screen, "brightness");
+            hide(screen, "dark_ui_mode");
+            insertBlock(screen, "category_brightness", page, BLOCK_BRIGHTNESS);
+            insertBlock(screen, "category_key_appearance", page, BLOCK_APPEARANCE);
+        }
         if (page.id.equals("apps")) {
             final Preference recent = screen.findPreference("recent_apps_category");
             if (recent != null) {
@@ -143,6 +151,19 @@ final class LightningPageBlocks {
             } else if (preference instanceof PreferenceGroup) {
                 hideProgressHeaders((PreferenceGroup) preference);
             }
+        }
+    }
+
+    private static void insertBlock(PreferenceScreen screen, String categoryKey,
+            LightningPages.Page page, String block) {
+        final Preference category = screen.findPreference(categoryKey);
+        final String key = "lt_block_" + block;
+        if (category instanceof PreferenceGroup && screen.findPreference(key) == null) {
+            final LightningBlockPreference preference =
+                    new LightningBlockPreference(category.getContext(), page, block);
+            preference.setKey(key);
+            preference.setOrder(-1);
+            ((PreferenceGroup) category).addPreference(preference);
         }
     }
 
@@ -191,9 +212,6 @@ final class LightningPageBlocks {
                 break;
             case "modes":
                 buildModes();
-                break;
-            case "display":
-                buildDisplay();
                 break;
             case "storage":
                 buildStorage();
@@ -746,11 +764,21 @@ final class LightningPageBlocks {
                 });
     }
 
-    private void buildDisplay() {
+    void buildSingle(String block) {
+        mHandler.removeCallbacksAndMessages(null);
+        mContainer.removeAllViews();
+        if (block.equals(BLOCK_BRIGHTNESS)) {
+            buildBrightness();
+        } else if (block.equals(BLOCK_APPEARANCE)) {
+            buildAppearance();
+        }
+        mContainer.setVisibility(mContainer.getChildCount() > 0 ? View.VISIBLE : View.GONE);
+    }
+
+    private void buildBrightness() {
         final Display display = mContext.getDisplay();
         final BrightnessInfo info = display != null ? display.getBrightnessInfo() : null;
         if (info != null) {
-            label(R.string.lt_block_brightness);
             final LinearLayout card = surfaceCard(16, 16);
             final LinearLayout header = new LinearLayout(mContext);
             header.setOrientation(LinearLayout.HORIZONTAL);
@@ -789,9 +817,11 @@ final class LightningPageBlocks {
                     ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
             mContainer.addView(card, blockParams());
         }
+    }
+
+    private void buildAppearance() {
         final UiModeManager uiMode = mContext.getSystemService(UiModeManager.class);
         if (uiMode != null) {
-            label(R.string.lt_block_appearance);
             final int night = uiMode.getNightMode();
             final int selected = night == UiModeManager.MODE_NIGHT_YES ? 2
                     : night == UiModeManager.MODE_NIGHT_NO ? 0 : 1;
