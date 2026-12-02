@@ -26,12 +26,15 @@ import android.util.Log;
 
 import androidx.preference.Preference;
 
+import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settings.core.SubSettingLauncher;
 import com.android.settings.flags.Flags;
 import com.android.settings.safetycenter.ui.NavigationSource;
 import com.android.settings.safetycenter.ui.SafetyCenterFragment;
 import com.android.settings.safetycenter.ui.SafetyCenterSessionUtils;
+import com.android.settings.security.SecuritySettings;
+import com.android.settingslib.widget.SettingsThemeHelper;
 
 
 /** Controller for the SafetyCenter entry in top level Settings. */
@@ -56,6 +59,15 @@ public class TopLevelSafetyCenterEntryPreferenceController extends BasePreferenc
     public boolean handlePreferenceTreeClick(Preference preference) {
         if (!TextUtils.equals(preference.getKey(), getPreferenceKey())) {
             return super.handlePreferenceTreeClick(preference);
+        }
+        if (SettingsThemeHelper.isExpressiveTheme(mContext)) {
+            new SubSettingLauncher(mContext)
+                    .setDestination(SecuritySettings.class.getName())
+                    .setTitleRes(R.string.security_settings_title)
+                    .setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE)
+                    .setIsSecondLayerPage(true)
+                    .launch();
+            return true;
         }
         try {
             if (Flags.enableSafetyCenterNewUi()) {
