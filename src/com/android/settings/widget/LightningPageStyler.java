@@ -55,6 +55,8 @@ public final class LightningPageStyler {
     private static final Map<Drawable.ConstantState, Boolean> MULTICOLOR =
             new WeakHashMap<>();
 
+    private static final String CHEVRON = "lt_chevron";
+
     private static final String[] SKIPPED_ROWS = {"Footer", "Illustration", "TopIntro",
             "MainSwitch", "Banner", "Spacer", "LayoutPreference", "Header", "LightningBlock"};
 
@@ -74,6 +76,7 @@ public final class LightningPageStyler {
         final Context context = list.getContext();
         LightningPageBlocks.prepare(screen, page);
         applyCategoryLayouts(screen);
+        LightningRowIcons.apply(screen);
         if (screen.findPreference(LightningPageHeaderPreference.KEY) == null) {
             final LightningPageHeaderPreference header =
                     new LightningPageHeaderPreference(context, page);
@@ -112,6 +115,7 @@ public final class LightningPageStyler {
                 updateStatusArea(fragment, list, palette);
                 LightningPageBlocks.maintain(screen, page);
                 hideEmptyCategories(screen);
+                LightningRowIcons.apply(screen);
                 if (LightningPageBlocks.hidesSwitchBar(page)) {
                     hideSwitchBar(fragment);
                 }
@@ -222,6 +226,7 @@ public final class LightningPageStyler {
             return;
         }
         styleRow(list, view, palette);
+        styleChevron(list, view, palette);
         final View iconView = view.findViewById(android.R.id.icon);
         if (iconView instanceof ImageView && iconView.getVisibility() == View.VISIBLE) {
             styleIcon((ImageView) iconView, list.getChildAdapterPosition(view), palette);
@@ -292,6 +297,49 @@ public final class LightningPageStyler {
                         && view.findViewById(android.R.id.icon_frame) != null);
         if (plainRow && (view.getPaddingStart() != inner || view.getPaddingEnd() != inner)) {
             view.setPaddingRelative(inner, view.getPaddingTop(), inner, view.getPaddingBottom());
+        }
+    }
+
+    private static void styleChevron(RecyclerView list, View view, Palette palette) {
+        if (!(list.getAdapter() instanceof PreferenceGroupAdapter)) {
+            return;
+        }
+        final int position = list.getChildAdapterPosition(view);
+        final PreferenceGroupAdapter adapter = (PreferenceGroupAdapter) list.getAdapter();
+        if (position < 0 || position >= adapter.getItemCount()) {
+            return;
+        }
+        final Preference preference = adapter.getItem(position);
+        final View frameView = view.findViewById(android.R.id.widget_frame);
+        if (!isCardRow(preference) || !(frameView instanceof ViewGroup)) {
+            return;
+        }
+        final ViewGroup frame = (ViewGroup) frameView;
+        View chevron = null;
+        boolean otherWidget = false;
+        for (int i = 0; i < frame.getChildCount(); i++) {
+            final View child = frame.getChildAt(i);
+            if (CHEVRON.equals(child.getTag())) {
+                chevron = child;
+            } else if (child.getVisibility() != View.GONE) {
+                otherWidget = true;
+            }
+        }
+        final boolean wanted = !otherWidget
+                && (preference.getFragment() != null || preference.getIntent() != null);
+        if (wanted && chevron == null) {
+            final ImageView arrow = new ImageView(view.getContext());
+            arrow.setImageResource(R.drawable.ic_lt_chevron_right);
+            arrow.setImageTintList(ColorStateList.valueOf(palette.onVariant));
+            arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            arrow.setTag(CHEVRON);
+            final int size = Math.round(LightningHomeStyle.dp(view.getContext(), 22));
+            frame.addView(arrow, new ViewGroup.LayoutParams(size, size));
+        } else if (!wanted && chevron != null) {
+            frame.removeView(chevron);
+        }
+        if (wanted && frame.getVisibility() != View.VISIBLE) {
+            frame.setVisibility(View.VISIBLE);
         }
     }
 
@@ -415,6 +463,7 @@ public final class LightningPageStyler {
         final int accent;
         final int onAccent;
         final int background;
+        final int onVariant;
         final int containerHigh;
         final int outline;
 
@@ -424,6 +473,7 @@ public final class LightningPageStyler {
             accent = context.getColor(page.tone.accent);
             onAccent = context.getColor(page.tone.onAccent);
             background = context.getColor(R.color.lt_bg);
+            onVariant = context.getColor(R.color.lt_on_surface_variant);
             containerHigh = context.getColor(R.color.lt_container_high);
             outline = context.getColor(R.color.lt_outline);
         }
