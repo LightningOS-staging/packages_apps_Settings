@@ -38,6 +38,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.settings.R;
 
+import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.slider.Slider;
 
@@ -72,17 +73,27 @@ public final class LightningPageStyler {
     }
 
     public static void attach(@NonNull PreferenceFragmentCompat fragment) {
-        final LightningPages.Page page = LightningPages.forFragment(fragment.getClass().getName());
+        final String name = fragment.getClass().getName();
+        final LightningPages.Page registered = LightningPages.forFragment(name);
         final PreferenceScreen screen = fragment.getPreferenceScreen();
         final RecyclerView list = fragment.getListView();
-        if (page == null || screen == null || list == null) {
+        if (screen == null || list == null || isExcluded(name)) {
             return;
         }
+        final boolean subPage = registered == null;
+        final LightningPages.Page page = subPage ? LightningPages.subPage() : registered;
+        if (!subPage) {
+            LightningPages.setLastPage(page);
+        }
         final Context context = list.getContext();
-        LightningPageBlocks.prepare(screen, page);
+        if (!subPage) {
+            LightningPageBlocks.prepare(screen, page);
+        }
         applyCategoryLayouts(screen);
         LightningRowIcons.apply(screen);
-        if (screen.findPreference(LightningPageHeaderPreference.KEY) == null) {
+        if (subPage) {
+            tintToolbar(fragment, context);
+        } else if (screen.findPreference(LightningPageHeaderPreference.KEY) == null) {
             final LightningPageHeaderPreference header =
                     new LightningPageHeaderPreference(context, page);
             header.setOrder(headerOrder(screen));
@@ -117,16 +128,48 @@ public final class LightningPageStyler {
                 for (int i = 0; i < list.getChildCount(); i++) {
                     style(list, list.getChildAt(i), palette);
                 }
-                updateStatusArea(fragment, list, palette);
-                LightningPageBlocks.maintain(screen, page);
                 hideEmptyCategories(screen);
                 LightningRowIcons.apply(screen);
+                if (subPage) {
+                    return true;
+                }
+                updateStatusArea(fragment, list, palette);
+                LightningPageBlocks.maintain(screen, page);
                 if (LightningPageBlocks.hidesSwitchBar(page)) {
                     hideSwitchBar(fragment);
                 }
                 return true;
             }
         });
+    }
+
+    private static boolean isExcluded(String name) {
+        return name.startsWith("com.lightning.thunderbolt.")
+                || name.equals("com.android.settings.homepage.TopLevelSettings");
+    }
+
+    private static void tintToolbar(PreferenceFragmentCompat fragment, Context context) {
+        final Activity activity = fragment.getActivity();
+        if (activity == null) {
+            return;
+        }
+        final int background = context.getColor(R.color.lt_bg);
+        final View appBar = activity.findViewById(R.id.app_bar);
+        if (appBar != null) {
+            appBar.setBackgroundColor(background);
+        }
+        final View collapsing = activity.findViewById(
+                com.android.settingslib.collapsingtoolbar.R.id.collapsing_toolbar);
+        if (collapsing instanceof CollapsingToolbarLayout) {
+            final CollapsingToolbarLayout toolbar = (CollapsingToolbarLayout) collapsing;
+            toolbar.setBackgroundColor(background);
+            toolbar.setContentScrimColor(background);
+            toolbar.setStatusBarScrimColor(background);
+        }
+        final View content = activity.findViewById(R.id.content_parent);
+        if (content != null) {
+            content.setBackgroundColor(background);
+        }
     }
 
     private static void hideEmptyCategories(PreferenceGroup group) {
