@@ -9,4 +9,18 @@
     <dimen name="lt_group_radius_outer">28dp</dimen>
     <dimen name="lt_group_radius_inner">8dp</dimen>
     <dimen name="lt_row_gap">3dp</dimen>
+    <dimen name="lt_ui_outline_width">0dp</dimen>
+    <item name="lt_ui_corner_scale" format="float" type="dimen">1.0</item>
+    <item name="lt_ui_corner_skew" format="float" type="dimen">1.0</item>
+    <dimen name="lt_home_panel_radius">36dp</dimen>
+    <dimen name="lt_home_cell_radius">28dp</dimen>
+    <dimen name="lt_home_chip_radius">14dp</dimen>
+    <dimen name="lt_home_letter_row_radius">24dp</dimen>
+    <dimen name="lt_home_banner_radius">32dp</dimen>
+    <dimen name="lt_home_tile_radius">30dp</dimen>
+    <dimen name="lt_home_stat_radius">32dp</dimen>
+    <dimen name="lt_home_pill_radius">38dp</dimen>
+    <dimen name="lt_home_pill_on_radius">26dp</dimen>
+    <string name="lt_font_family" translatable="false">roboto-flex</string>
+    <string name="lt_headline_font_family" translatable="false">roboto-flex</string>
 </resources>
