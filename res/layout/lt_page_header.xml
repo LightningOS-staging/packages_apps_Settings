@@ -91,7 +91,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:alpha="0.72"
-                    android:fontFamily="roboto-flex"
+                    android:fontFamily="@string/lt_font_family"
                     android:fontVariationSettings="'wght' 800"
                     android:letterSpacing="0.18"
                     android:text="@string/lt_page_kicker"
@@ -104,7 +104,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:accessibilityHeading="true"
-                    android:fontFamily="roboto-flex"
+                    android:fontFamily="@string/lt_headline_font_family"
                     android:fontVariationSettings="'wdth' 112, 'wght' 680, 'opsz' 144"
                     android:includeFontPadding="false"
                     android:letterSpacing="-0.022"
@@ -118,7 +118,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:alpha="0.82"
-                    android:fontFamily="roboto-flex"
+                    android:fontFamily="@string/lt_font_family"
                     android:fontVariationSettings="'wght' 550"
                     android:textSize="15sp" />
             </LinearLayout>

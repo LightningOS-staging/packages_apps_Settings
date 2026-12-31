@@ -5,6 +5,9 @@
 
 package com.android.settings.widget;
 
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.drawable.GradientDrawable;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -85,6 +88,7 @@ public final class LightningPalette {
     private static final Map<String, Entry> HOME = new HashMap<>();
 
     static {
+        put("top_level_thunderbolt", THUNDER, R.drawable.lt_shape_sunny, R.drawable.ic_lt_bolt);
         put("top_level_network", NETWORK, R.drawable.lt_shape_cookie, R.drawable.ic_lt_wifi);
         put("top_level_connected_devices", DEVICES, R.drawable.lt_shape_clover,
                 R.drawable.ic_lt_devices);
@@ -94,6 +98,8 @@ public final class LightningPalette {
         put("top_level_sound", SOUND, R.drawable.lt_shape_cookie, R.drawable.ic_lt_volume_up);
         put("top_level_display", DISPLAY, R.drawable.lt_shape_sunny,
                 R.drawable.ic_lt_brightness_6);
+        put("top_level_personal_context", DEVICES, R.drawable.lt_shape_sunny,
+                R.drawable.ic_device_spark_24);
         put("top_level_priority_modes", MODES, R.drawable.lt_shape_squircle,
                 R.drawable.ic_lt_do_not_disturb_on);
         put("top_level_communal", DISPLAY, R.drawable.lt_shape_gem, R.drawable.ic_lt_widgets);
@@ -143,5 +149,20 @@ public final class LightningPalette {
             float bottomLeft) {
         return new float[] {topLeft, topLeft, topRight, topRight, bottomRight, bottomRight,
                 bottomLeft, bottomLeft};
+    }
+
+    public static void shape(Context context, GradientDrawable drawable, float[] radii) {
+        final Resources res = context.getResources();
+        final float scale = res.getFloat(R.dimen.lt_ui_corner_scale);
+        final float skew = res.getFloat(R.dimen.lt_ui_corner_skew);
+        final float[] styled = new float[radii.length];
+        for (int i = 0; i < radii.length; i++) {
+            styled[i] = radii[i] * scale * (i / 2 % 2 == 1 ? skew : 1f);
+        }
+        drawable.setCornerRadii(styled);
+        final int outline = res.getDimensionPixelSize(R.dimen.lt_ui_outline_width);
+        if (outline > 0) {
+            drawable.setStroke(outline, context.getColor(R.color.lt_ui_outline));
+        }
     }
 }
