@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.settings;
 
@@ -140,6 +144,7 @@ public class SettingsApplication extends Application {
         }
 
         registerActivityLifecycleCallbacks(new DeveloperOptionsActivityLifecycle());
+        registerActivityLifecycleCallbacks(new LightningControlStyler());
 
         MSDLPlayerWrapper.INSTANCE.createPlayer(this);
     }
