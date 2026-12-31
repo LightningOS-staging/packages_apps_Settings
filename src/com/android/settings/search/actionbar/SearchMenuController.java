@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.settings.search.actionbar;
 
@@ -28,7 +32,6 @@ import android.view.MenuItem;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
-import com.android.settings.R;
 import com.android.settings.Utils;
 import com.android.settings.core.InstrumentedFragment;
 import com.android.settings.core.InstrumentedPreferenceFragment;
@@ -65,13 +68,13 @@ public class SearchMenuController implements LifecycleObserver, OnCreateOptionsM
     @Override
     public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
         final Activity activity = mHost.getActivity();
-        final String SettingsIntelligencePkgName = activity.getString(
-                R.string.config_settingsintelligence_package_name);
+        final String searchPkgName = FeatureFactory.getFeatureFactory()
+                .getSearchFeatureProvider().getSettingsIntelligencePkgName(activity);
         if (!WizardManagerHelper.isDeviceProvisioned(activity)
                 || WizardManagerHelper.isAnySetupWizard(activity.getIntent())) {
             return;
         }
-        if (!Utils.isPackageEnabled(activity, SettingsIntelligencePkgName)) {
+        if (!Utils.isPackageEnabled(activity, searchPkgName)) {
             return;
         }
         if (menu == null) {
