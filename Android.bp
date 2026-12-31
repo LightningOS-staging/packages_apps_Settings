@@ -50,6 +50,7 @@ android_library {
         "src/**/*.kt",
         "Thunderbolt/src/**/*.java",
         "Thunderbolt/src/**/*.kt",
+        ":LightningEffectPreviews",
         "src/**/*.aidl",
     ],
     exclude_srcs: [
