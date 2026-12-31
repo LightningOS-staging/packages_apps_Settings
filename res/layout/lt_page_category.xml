@@ -31,7 +31,7 @@
             android:layout_marginStart="10dp"
             android:layout_weight="1"
             android:ellipsize="end"
-            android:fontFamily="roboto-flex"
+            android:fontFamily="@string/lt_font_family"
             android:fontVariationSettings="'wght' 800"
             android:letterSpacing="0.15"
             android:maxLines="2"
