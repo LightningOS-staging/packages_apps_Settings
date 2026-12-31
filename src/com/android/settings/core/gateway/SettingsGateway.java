@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * SPDX-FileCopyrightText: 2026 LightningOS
  */
 
 package com.android.settings.core.gateway;
@@ -259,6 +261,7 @@ public class SettingsGateway {
      * security exception if the fragment it needs to display is not in this list.
      */
     public static final String[] ENTRY_FRAGMENTS = {
+            com.android.settings.lightning.secondspace.SecondSpaceSettings.class.getName(),
         ControlAutoSimPinManagementFragment.class.getName(),
         ProtectSimPrimaryScreenFragment.class.getName(),
         TopLevelBluetoothDashboardFragment.class.getName(),

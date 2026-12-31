@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="second_space_screen"
+    android:title="@string/second_space_title"
+    settings:keywords="@string/second_space_keywords">
+
+    <Preference
+        android:key="second_space_intro"
+        android:summary="@string/second_space_intro"
+        android:selectable="false" />
+
+    <Preference
+        android:key="second_space_create"
+        android:title="@string/second_space_create" />
+
+    <Preference
+        android:key="second_space_switch"
+        android:title="@string/second_space_switch" />
+
+    <SwitchPreferenceCompat
+        android:key="second_space_shortcut"
+        android:title="@string/second_space_shortcut"
+        android:persistent="false" />
+
+    <SwitchPreferenceCompat
+        android:key="second_space_chip"
+        android:title="@string/second_space_chip"
+        android:persistent="false" />
+
+    <Preference
+        android:key="second_space_delete"
+        android:title="@string/second_space_delete"
+        android:summary="@string/second_space_delete_summary" />
+</PreferenceScreen>

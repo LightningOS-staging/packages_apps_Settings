@@ -14,6 +14,9 @@
   See the License for the specific language governing permissions and
   limitations under the License.
   -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+-->
 
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -61,6 +64,13 @@
             android:summary="@string/summary_placeholder"
             settings:keywords="@string/keywords_biometric_settings" />
     </PreferenceCategory>
+
+    <Preference
+        android:order="90"
+        android:key="lightning_second_space_entry"
+        android:title="@string/second_space_title"
+        android:summary="@string/second_space_summary"
+        android:fragment="com.android.settings.lightning.secondspace.SecondSpaceSettings" />
 
     <Preference
         android:order="100"
