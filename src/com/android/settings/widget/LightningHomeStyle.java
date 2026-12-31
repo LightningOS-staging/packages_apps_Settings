@@ -58,7 +58,7 @@ public final class LightningHomeStyle {
     static RippleDrawable card(Context context, int color, float[] radii) {
         final GradientDrawable shape = new GradientDrawable();
         shape.setColor(color);
-        shape.setCornerRadii(radii);
+        LightningPalette.shape(context, shape, radii);
         return new RippleDrawable(
                 ColorStateList.valueOf(context.getColor(R.color.lt_ripple)), shape, shape);
     }
@@ -81,7 +81,8 @@ public final class LightningHomeStyle {
                 icon.setImageResource(entry.icon);
             }
             icon.setVisibility(View.VISIBLE);
-            icon.setImageTintList(ColorStateList.valueOf(context.getColor(glyphColor)));
+            icon.setImageTintList(entry.icon != 0
+                    ? ColorStateList.valueOf(context.getColor(glyphColor)) : null);
         }
     }
 

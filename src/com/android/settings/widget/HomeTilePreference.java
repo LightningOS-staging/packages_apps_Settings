@@ -45,6 +45,10 @@ public class HomeTilePreference extends HomepagePreference {
         }
     }
 
+    public CharSequence getLiveSummary() {
+        return mLiveSummary;
+    }
+
     @Override
     protected void bindLightningStyle(PreferenceViewHolder holder) {
         LightningHomeStyle.bindTile(this, holder, mLiveSummary);

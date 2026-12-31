@@ -50,7 +50,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:fontFamily="roboto-flex"
+            android:fontFamily="@string/lt_font_family"
             android:fontVariationSettings="'wght' 700"
             android:lineSpacingMultiplier="0.95"
             android:maxLines="2"
@@ -63,7 +63,7 @@
             android:layout_marginTop="2dp"
             android:alpha="0.78"
             android:ellipsize="end"
-            android:fontFamily="roboto-flex"
+            android:fontFamily="@string/lt_font_family"
             android:fontVariationSettings="'wght' 600"
             android:maxLines="1"
             android:textSize="13sp" />
