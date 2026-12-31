@@ -262,6 +262,7 @@ public class SettingsGateway {
      */
     public static final String[] ENTRY_FRAGMENTS = {
             com.android.settings.lightning.secondspace.SecondSpaceSettings.class.getName(),
+            com.android.settings.lightning.tools.LightningToolsSettings.class.getName(),
         ControlAutoSimPinManagementFragment.class.getName(),
         ProtectSimPrimaryScreenFragment.class.getName(),
         TopLevelBluetoothDashboardFragment.class.getName(),
