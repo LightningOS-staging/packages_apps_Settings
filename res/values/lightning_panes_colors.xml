@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="lightning_panes_bg">#f1f1f3</color>
+    <color name="lightning_panes_card">#ffffff</color>
+    <color name="lightning_panes_fg">#111111</color>
+    <color name="lightning_panes_sub">#6e6e73</color>
+    <color name="lightning_panes_line">#e6e6ea</color>
+</resources>
