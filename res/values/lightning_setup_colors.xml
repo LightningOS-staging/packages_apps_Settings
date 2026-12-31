@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="lightning_setup_surface">#fef7ff</color>
+    <color name="lightning_setup_card">#f3edf7</color>
+    <color name="lightning_setup_card_selected">#e8def8</color>
+    <color name="lightning_setup_badge">#eaddff</color>
+    <color name="lightning_setup_on_badge">#21005d</color>
+    <color name="lightning_setup_primary">#6750a4</color>
+    <color name="lightning_setup_on_primary">#ffffff</color>
+    <color name="lightning_setup_on_surface">#1d1b20</color>
+    <color name="lightning_setup_dim">#49454f</color>
+    <color name="lightning_setup_outline">#79747e</color>
+    <color name="lightning_setup_track">#e6e0e9</color>
+</resources>
