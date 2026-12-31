@@ -39,6 +39,7 @@ import androidx.fragment.app.FragmentActivity;
 
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
+import com.android.settings.widget.LightningPalette;
 import com.android.settings.widget.LightningWaveDrawable;
 import com.android.settingslib.fuelgauge.BatteryStatus;
 
@@ -140,6 +141,15 @@ final class LightningStatusCards {
         bindStorage();
     }
 
+    CharSequence glance() {
+        if (mAbout == null) {
+            return null;
+        }
+        return mActivity.getString(R.string.lt_tile_summary_join,
+                ((TextView) mBattery.findViewById(R.id.lt_card_big)).getText(),
+                ((TextView) mWifi.findViewById(R.id.lt_card_big)).getText());
+    }
+
     void release() {
         if (mExecutor != null) {
             mExecutor.shutdownNow();
@@ -153,8 +163,8 @@ final class LightningStatusCards {
         final int fg = mActivity.getColor(fgRes);
         final GradientDrawable shape = new GradientDrawable();
         shape.setColor(mActivity.getColor(bgRes));
-        shape.setCornerRadii(new float[] {radii[0], radii[0], radii[1], radii[1],
-                radii[2], radii[2], radii[3], radii[3]});
+        LightningPalette.shape(mActivity, shape, LightningPalette.radii(
+                radii[0], radii[1], radii[2], radii[3]));
         card.setBackground(new RippleDrawable(
                 ColorStateList.valueOf(mActivity.getColor(R.color.lt_ripple)), shape, shape));
         card.setClipToOutline(true);
@@ -165,7 +175,8 @@ final class LightningStatusCards {
 
         final TextView chip = card.findViewById(R.id.lt_card_chip);
         final GradientDrawable chipShape = new GradientDrawable();
-        chipShape.setCornerRadius(dp(12));
+        chipShape.setCornerRadius(dp(12) * mActivity.getResources()
+                .getFloat(R.dimen.lt_ui_corner_scale));
         chipShape.setColor(chipRes != 0 ? mActivity.getColor(chipRes) : 0x38FFFFFF);
         chip.setBackground(chipShape);
         chip.setTextColor(fg);
