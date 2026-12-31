@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/lightning_tools_title">
+
+    <SwitchPreferenceCompat
+        android:key="screenshot_capture_tools"
+        android:title="@string/lightning_capture_tools_title"
+        android:summary="@string/lightning_capture_tools_summary"
+        android:persistent="false" />
+
+    <SwitchPreferenceCompat
+        android:key="quick_ball_enabled"
+        android:title="@string/lightning_quick_ball_title"
+        android:summary="@string/lightning_quick_ball_summary"
+        android:persistent="false" />
+
+    <ListPreference
+        android:key="action_key_volume_up"
+        android:title="@string/lightning_action_key_up_title"
+        android:persistent="false" />
+
+    <ListPreference
+        android:key="action_key_volume_down"
+        android:title="@string/lightning_action_key_down_title"
+        android:persistent="false" />
+
+    <SwitchPreferenceCompat
+        android:key="battery_saver_home_enabled"
+        android:title="@string/lightning_saver_home_title"
+        android:summary="@string/lightning_saver_home_summary"
+        android:persistent="false" />
+</PreferenceScreen>

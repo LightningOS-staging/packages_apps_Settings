@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!--
   Copyright (C) 2017 The Android Open Source Project
 
   Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,6 +24,12 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:key="gesture_settings_screen"
     android:title="@string/gesture_preference_title">
+
+    <Preference
+        android:key="lightning_tools"
+        android:title="@string/lightning_tools_title"
+        android:summary="@string/lightning_tools_summary"
+        android:fragment="com.android.settings.lightning.tools.LightningToolsSettings" />
 
     <Preference
         android:key="gesture_swipe_down_fingerprint_input_summary"
