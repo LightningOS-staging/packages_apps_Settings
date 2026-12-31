@@ -40,4 +40,66 @@
         <item quantity="one"><xliff:g id="count">%d</xliff:g> app</item>
         <item quantity="other"><xliff:g id="count">%d</xliff:g> apps</item>
     </plurals>
+    <string name="lt_short_network">Network</string>
+    <string name="lt_short_devices">Devices</string>
+    <string name="lt_short_apps">Apps</string>
+    <string name="lt_short_display">Display</string>
+    <string name="lt_short_sound">Sound</string>
+    <string name="lt_short_battery">Battery</string>
+    <string name="lt_short_storage">Storage</string>
+    <string name="lt_short_wallpaper">Wallpaper</string>
+    <string name="lt_short_security">Security</string>
+    <string name="lt_short_system">System</string>
+    <string name="lt_short_about">About</string>
+    <string name="lt_folder_connect">Connect &amp; protect</string>
+    <string name="lt_folder_look">Look &amp; sound</string>
+    <string name="lt_folder_phone">Phone</string>
+    <string name="lt_shelf_connect">Connect</string>
+    <string name="lt_shelf_yours">Make it yours</string>
+    <string name="lt_shelf_phone">Phone</string>
+    <string name="lt_home_morning">Good morning</string>
+    <string name="lt_home_afternoon">Good afternoon</string>
+    <string name="lt_home_evening">Good evening</string>
+    <string name="lt_group_everything">Everything else</string>
+    <string name="lt_home_type_kicker">LightningOS Settings</string>
+    <string name="lt_home_search_title">What do you want to change?</string>
+    <string name="lt_group_all">All settings</string>
+    <string name="lt_chip_dark_theme">Dark theme</string>
+    <string name="lt_chip_hotspot">Hotspot</string>
+    <string name="lt_chip_battery_saver">Battery Saver</string>
+    <string name="lt_chip_ringtone">Ringtone</string>
+    <string name="lt_chip_lock_screen">Lock screen</string>
+    <string name="lt_stage_account_summary">Accounts, passwords, backup</string>
+    <string name="lt_stage_thunderbolt_summary">Make LightningOS yours</string>
+    <string name="lt_stage_open">Open</string>
+    <string name="lt_stage_open_one">Open <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="lt_stage_open_all">Open all</string>
+    <string name="lt_stage_all_of">All <xliff:g id="name">%1$s</xliff:g> settings</string>
+    <string name="lt_stage_previous">Previous</string>
+    <string name="lt_stage_next">Next</string>
+    <string name="lt_stage_style">Style</string>
+    <string name="lt_stage_safety">Safety</string>
+    <string name="lt_stage_line"><xliff:g id="name">%1$s</xliff:g> line</string>
+    <string name="lt_stage_expanded">Expanded</string>
+    <string name="lt_stage_collapsed">Collapsed</string>
+    <string name="lt_stage_everything_else">Everything else</string>
+    <string name="lt_stage_data">Data</string>
+    <string name="lt_stage_hotspot">Hotspot</string>
+    <string name="lt_stage_saver">Saver</string>
+    <string name="lt_stage_charging_control">Charging control</string>
+    <string name="lt_stage_mobile_data">Mobile data</string>
+    <string name="lt_stage_cast">Cast</string>
+    <string name="lt_stage_all_apps">All apps</string>
+    <string name="lt_stage_themes">Themes</string>
+    <string name="lt_stage_lock_screen">Lock screen</string>
+    <string name="lt_stage_quick_settings">Quick settings</string>
+    <string name="lt_stage_privacy_dashboard">Privacy dashboard</string>
+    <string name="lt_stage_today">Today</string>
+    <string name="lt_stage_check_updates">Check for updates</string>
+    <string name="lt_stage_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="lt_stage_battery_details">Battery details</string>
+    <string name="lt_stage_full_in">Full in about <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="lt_stage_recent">Recently opened</string>
+    <string name="lt_stage_free">Free</string>
+    <string name="lt_stage_brightness">Brightness</string>
 </resources>

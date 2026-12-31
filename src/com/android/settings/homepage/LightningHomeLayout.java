@@ -8,6 +8,8 @@ package com.android.settings.homepage;
 import android.content.Context;
 import android.provider.Settings;
 
+import java.util.function.Supplier;
+
 enum LightningHomeLayout {
     BLOCKS(true),
     ROWS(true),
@@ -21,14 +23,33 @@ enum LightningHomeLayout {
     TYPE(true),
     SEARCH(true),
     INDEX(true),
+    DOCK(LightningDockHome::new),
+    DIAL(LightningDialHome::new),
+    SPLIT(LightningSplitHome::new),
+    UNFOLD(LightningUnfoldHome::new),
+    WALLET(LightningWalletHome::new),
+    TRANSIT(LightningTransitHome::new),
+    SITEMAP(LightningSitemapHome::new),
+    INLINE(LightningInlineHome::new),
+    TODAY(LightningTodayHome::new),
+    DECK(LightningDeckHome::new),
+    SHEET(LightningSheetHome::new),
+    QUAD(LightningQuadHome::new),
     ;
 
     private static final String KEY = "lightning_settings_layout";
 
     final boolean search;
+    final Supplier<LightningStageLayout> stage;
 
     LightningHomeLayout(boolean search) {
         this.search = search;
+        this.stage = null;
+    }
+
+    LightningHomeLayout(Supplier<LightningStageLayout> stage) {
+        this.search = true;
+        this.stage = stage;
     }
 
     static LightningHomeLayout current(Context context) {
