@@ -8,6 +8,12 @@
     android:title="@string/lightning_tools_title">
 
     <SwitchPreferenceCompat
+        android:key="lightning_floating_window"
+        android:title="@string/lightning_floating_window_title"
+        android:summary="@string/lightning_floating_window_summary"
+        android:persistent="false" />
+
+    <SwitchPreferenceCompat
         android:key="screenshot_capture_tools"
         android:title="@string/lightning_capture_tools_title"
         android:summary="@string/lightning_capture_tools_summary"
