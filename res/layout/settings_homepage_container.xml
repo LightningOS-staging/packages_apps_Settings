@@ -123,12 +123,14 @@
                 android:orientation="vertical">
 
                 <LinearLayout
+                    android:id="@+id/lt_home_kicker_row"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <ImageView
+                        android:id="@+id/lt_home_kicker_icon"
                         android:layout_width="16dp"
                         android:layout_height="16dp"
                         android:importantForAccessibility="no"
@@ -136,10 +138,11 @@
                         android:tint="@color/lt_thunder_accent" />
 
                     <TextView
+                        android:id="@+id/lt_home_kicker"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
-                        android:fontFamily="roboto-flex"
+                        android:fontFamily="@string/lt_font_family"
                         android:fontVariationSettings="'wght' 800"
                         android:letterSpacing="0.2"
                         android:text="@string/lt_home_kicker"
@@ -149,10 +152,11 @@
                 </LinearLayout>
 
                 <TextView
+                    android:id="@+id/lt_home_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:fontFamily="roboto-flex"
+                    android:fontFamily="@string/lt_headline_font_family"
                     android:fontVariationSettings="'wdth' 112, 'wght' 650, 'opsz' 144"
                     android:includeFontPadding="false"
                     android:letterSpacing="-0.024"
@@ -160,6 +164,16 @@
                     android:text="@string/lt_home_title"
                     android:textColor="@color/lt_on_surface"
                     android:textSize="50sp" />
+
+                <TextView
+                    android:id="@+id/lt_home_subtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@string/lt_font_family"
+                    android:textColor="@color/lt_on_surface_variant"
+                    android:textSize="15sp"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <FrameLayout
@@ -183,7 +197,7 @@
                     android:id="@+id/lt_home_avatar_letter"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:fontFamily="roboto-flex"
+                    android:fontFamily="@string/lt_font_family"
                     android:fontVariationSettings="'wght' 800"
                     android:gravity="center"
                     android:importantForAccessibility="no"
@@ -219,5 +233,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/lt_bg"
+        android:clipChildren="true"
+        android:clipToPadding="true"
         android:visibility="gone" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
