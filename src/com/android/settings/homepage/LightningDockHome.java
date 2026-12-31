@@ -6,6 +6,8 @@
 package com.android.settings.homepage;
 
 import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -23,6 +25,7 @@ final class LightningDockHome implements LightningStageLayout {
             R.drawable.ic_lt_smartphone, R.drawable.ic_lt_shield};
 
     private int mTab = LightningHomeStage.STYLE;
+    private int mShown = -1;
 
     @Override
     public void build(LightningHomeStage s) {
@@ -61,9 +64,7 @@ final class LightningDockHome implements LightningStageLayout {
             item.setGravity(Gravity.CENTER);
             item.setMinimumHeight(s.dp(56));
             item.setSelected(on);
-            if (on) {
-                item.setBackground(s.shape(s.color(R.color.lt_thunder_accent), 28));
-            }
+            item.setTag(tab);
             item.addView(s.image(ICONS[i], tint), LightningHomeStage.size(s.dp(24), s.dp(24)));
             final TextView label = s.single(s.str(TITLES[i]), 12, 750, tint);
             label.setGravity(Gravity.CENTER);
@@ -72,9 +73,32 @@ final class LightningDockHome implements LightningStageLayout {
                 mTab = tab;
                 s.scheduleRebuild();
             });
+            SlidingPill.squashOnPress(item, () -> bar.getBackground().invalidateSelf());
             bar.addView(item, new LinearLayout.LayoutParams(0,
                     LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         }
+        final SlidingPill pill = new SlidingPill(bar.getBackground(),
+                s.shape(s.color(R.color.lt_thunder_accent), 28));
+        bar.setBackground(pill);
+        final int tab = mTab;
+        final int from = mShown;
+        mShown = tab;
+        bar.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View v, int l, int t, int r, int b,
+                    int ol, int ot, int or, int ob) {
+                bar.removeOnLayoutChangeListener(this);
+                final View item = bar.findViewWithTag(tab);
+                final View previous = bar.findViewWithTag(from);
+                pill.snapTo(previous != null ? previous : item);
+                pill.slideTo(item);
+                if (from != -1 && from != tab) {
+                    SlidingPill.slideIn(page, tab > from);
+                    final ViewGroup selected = (ViewGroup) item;
+                    SlidingPill.pop(selected.getChildAt(0), selected.getChildAt(1));
+                }
+            }
+        });
         foot.addView(bar, s.full(8));
         s.foot(foot, LinearLayout.LayoutParams.WRAP_CONTENT);
     }
