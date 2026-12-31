@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2018 The Android Open Source Project
+ * Copyright (C) 2026 LightningOS
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -89,6 +90,8 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     private TopLevelHighlightMixin mHighlightMixin;
     private int mPaddingHorizontal;
     private LightningTileSummaries mTileSummaries;
+    private LightningHomeCanvas mHomeCanvas;
+    private LightningHomeStage mHomeStage;
     private boolean mScrollNeeded = true;
     private boolean mFirstStarted = true;
     private ActivityEmbeddingController mActivityEmbeddingController;
@@ -363,6 +366,63 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             }
         });
         return recyclerView;
+    }
+
+    @Override
+    protected void onBindPreferences() {
+        super.onBindPreferences();
+        final LightningHomeLayout layout = LightningHomeLayout.current(getContext());
+        final RecyclerView list = getListView();
+        final ViewGroup stageHost = layout.stage != null && getActivity() != null
+                ? getActivity().findViewById(R.id.lt_home_stage) : null;
+        if (stageHost != null && list.getAdapter() instanceof PreferenceGroupAdapter) {
+            if (mHomeStage == null) {
+                mHomeStage = new LightningHomeStage(getActivity(), layout.stage.get());
+                stageHost.addView(mHomeStage, new ViewGroup.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.MATCH_PARENT));
+            }
+            mHomeStage.bind((PreferenceGroupAdapter) list.getAdapter());
+            return;
+        }
+        if (layout == LightningHomeLayout.BLOCKS || layout.stage != null
+                || !(list.getAdapter() instanceof PreferenceGroupAdapter)) {
+            return;
+        }
+        if (mHomeCanvas == null) {
+            mHomeCanvas = new LightningHomeCanvas(getContext(), layout);
+            ((ViewGroup) list.getParent()).addView(mHomeCanvas, new ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            list.setVisibility(View.GONE);
+        }
+        mHomeCanvas.bind((PreferenceGroupAdapter) list.getAdapter());
+    }
+
+    @Override
+    protected void onUnbindPreferences() {
+        if (mHomeCanvas != null) {
+            mHomeCanvas.unbind();
+        }
+        if (mHomeStage != null) {
+            mHomeStage.unbind();
+        }
+        super.onUnbindPreferences();
+    }
+
+    @Override
+    public void onDestroyView() {
+        if (mHomeCanvas != null) {
+            mHomeCanvas.unbind();
+            mHomeCanvas = null;
+        }
+        if (mHomeStage != null) {
+            mHomeStage.unbind();
+            if (mHomeStage.getParent() instanceof ViewGroup) {
+                ((ViewGroup) mHomeStage.getParent()).removeView(mHomeStage);
+            }
+            mHomeStage = null;
+        }
+        super.onDestroyView();
     }
 
     @Override

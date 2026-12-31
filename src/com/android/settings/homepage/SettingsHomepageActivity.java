@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2018 The Android Open Source Project
+ * Copyright (C) 2026 LightningOS
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -42,6 +43,7 @@ import android.text.TextUtils;
 import android.util.ArraySet;
 import android.util.FeatureFlagUtils;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -84,6 +86,7 @@ import com.android.settingslib.widget.SettingsThemeHelper;
 import com.google.android.setupcompat.util.WizardManagerHelper;
 
 import java.net.URISyntaxException;
+import java.util.Calendar;
 import java.util.List;
 import java.util.Set;
 
@@ -94,6 +97,7 @@ public class SettingsHomepageActivity extends FragmentActivity implements
     private static final String TAG = "SettingsHomepageActivity";
 
     private LightningStatusCards mStatusCards;
+    private LightningHomeLayout mHomeLayout;
 
     // Additional extra of Settings#ACTION_SETTINGS_LARGE_SCREEN_DEEP_LINK.
     // Put true value to the intent when startActivity for a deep link intent from this Activity.
@@ -261,6 +265,8 @@ public class SettingsHomepageActivity extends FragmentActivity implements
         setupHomeAvatar();
         mStatusCards = new LightningStatusCards(this);
         mStatusCards.init();
+        mHomeLayout = LightningHomeLayout.current(this);
+        setupHomeLayout();
 
         mIsTwoPane = ActivityEmbeddingUtils.isAlreadyEmbedded(this);
 
@@ -439,6 +445,7 @@ public class SettingsHomepageActivity extends FragmentActivity implements
                     View scrim = findViewById(R.id.lt_status_scrim);
                     scrim.getLayoutParams().height = insets.top;
                     scrim.requestLayout();
+                    findViewById(R.id.lt_home_stage).setPadding(0, insets.top, 0, 0);
                     View container = findViewById(R.id.app_bar_container);
                     final int top_padding = getResources().getDimensionPixelSize(
                             R.dimen.lt_header_top_padding);
@@ -454,8 +461,59 @@ public class SettingsHomepageActivity extends FragmentActivity implements
     @Override
     protected void onResume() {
         super.onResume();
+        if (mHomeLayout != null && mHomeLayout != LightningHomeLayout.current(this)) {
+            recreate();
+            return;
+        }
         if (mStatusCards != null) {
             mStatusCards.refresh();
+            if (mHomeLayout == LightningHomeLayout.REACH) {
+                ((TextView) findViewById(R.id.lt_home_subtitle)).setText(mStatusCards.glance());
+            }
+        }
+    }
+
+    private void setupHomeLayout() {
+        if (mHomeLayout == LightningHomeLayout.BLOCKS) {
+            return;
+        }
+        if (mHomeLayout.stage != null) {
+            findViewById(R.id.app_bar).setVisibility(View.GONE);
+            findViewById(R.id.main_content_scrollable_container).setVisibility(View.GONE);
+            findViewById(R.id.lt_home_stage).setVisibility(View.VISIBLE);
+            return;
+        }
+        findViewById(R.id.lt_status_cards).setVisibility(View.GONE);
+        if (!mHomeLayout.search) {
+            findViewById(R.id.app_bar_search_container).setVisibility(View.GONE);
+        }
+        final View header = findViewById(R.id.app_bar_container);
+        final View avatar = findViewById(R.id.lt_home_avatar);
+        final View kickerRow = findViewById(R.id.lt_home_kicker_row);
+        final View kickerIcon = findViewById(R.id.lt_home_kicker_icon);
+        final TextView kicker = findViewById(R.id.lt_home_kicker);
+        final TextView title = findViewById(R.id.lt_home_title);
+        if (mHomeLayout == LightningHomeLayout.REACH) {
+            final int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+            kicker.setText(hour < 12 ? R.string.lt_home_morning
+                    : hour < 17 ? R.string.lt_home_afternoon : R.string.lt_home_evening);
+            kickerIcon.setVisibility(View.GONE);
+            avatar.setVisibility(View.GONE);
+            title.setTextSize(56);
+            title.setLineHeight(TypedValue.COMPLEX_UNIT_SP, 60);
+            findViewById(R.id.lt_home_subtitle).setVisibility(View.VISIBLE);
+            header.setMinimumHeight(Math.round(250 * getResources().getDisplayMetrics().density));
+        }
+        if (mHomeLayout == LightningHomeLayout.TYPE) {
+            kicker.setText(R.string.lt_home_type_kicker);
+            title.setVisibility(View.GONE);
+            avatar.setVisibility(View.GONE);
+        } else if (mHomeLayout == LightningHomeLayout.SEARCH) {
+            kickerRow.setVisibility(View.GONE);
+            avatar.setVisibility(View.GONE);
+            title.setText(R.string.lt_home_search_title);
+            title.setTextSize(42);
+            title.setLineHeight(TypedValue.COMPLEX_UNIT_SP, 46);
         }
     }
 
