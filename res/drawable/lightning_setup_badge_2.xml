@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/lightning_setup_badge" />
+    <corners android:topLeftRadius="33dp" android:topRightRadius="33dp"
+        android:bottomRightRadius="33dp" android:bottomLeftRadius="33dp" />
+</shape>

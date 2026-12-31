@@ -145,6 +145,7 @@ public class SettingsApplication extends Application {
 
         registerActivityLifecycleCallbacks(new DeveloperOptionsActivityLifecycle());
         registerActivityLifecycleCallbacks(new LightningControlStyler());
+        registerActivityLifecycleCallbacks(new LightningSetupStyler());
 
         MSDLPlayerWrapper.INSTANCE.createPlayer(this);
     }
