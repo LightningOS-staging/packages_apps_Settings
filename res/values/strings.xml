@@ -17005,6 +17005,8 @@
     <string name="lightning_tools_summary">Quick ball, capture tools, action keys</string>
     <string name="lightning_capture_tools_title">Capture tools</string>
     <string name="lightning_capture_tools_summary">Crop any shape, pin or record after a screenshot</string>
+    <string name="lightning_floating_window_title">Floating window</string>
+    <string name="lightning_floating_window_summary">Hold the home bar, then drag to a top corner</string>
     <string name="lightning_quick_ball_title">Quick ball</string>
     <string name="lightning_quick_ball_summary">Floating button with shortcuts and screen pen</string>
     <string name="lightning_action_key_up_title">Hold Volume up</string>

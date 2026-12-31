@@ -27,7 +27,8 @@ import java.util.List;
 public class LightningToolsSettings extends DashboardFragment {
     private static final String TAG = "LightningToolsSettings";
     private static final String[] SWITCHES = {
-        "screenshot_capture_tools", "quick_ball_enabled", "battery_saver_home_enabled"
+        "lightning_floating_window", "screenshot_capture_tools",
+        "quick_ball_enabled", "battery_saver_home_enabled"
     };
     private static final String[] ACTION_KEYS = {
         "action_key_volume_up", "action_key_volume_down"
@@ -54,7 +55,8 @@ public class LightningToolsSettings extends DashboardFragment {
         final ContentResolver resolver = getContext().getContentResolver();
         for (String key : SWITCHES) {
             final TwoStatePreference preference = findPreference(key);
-            preference.setChecked(Settings.Secure.getInt(resolver, key, 0) == 1);
+            preference.setChecked(Settings.Secure.getInt(resolver, key,
+                    "lightning_floating_window".equals(key) ? 1 : 0) == 1);
             preference.setOnPreferenceChangeListener((p, value) ->
                     Settings.Secure.putInt(resolver, key, (Boolean) value ? 1 : 0));
         }

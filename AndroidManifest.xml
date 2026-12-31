@@ -6900,6 +6900,25 @@
                        android:resource="@string/thunderbolt_summary_title"/>
         </activity>
 
+        <activity android:name="com.android.settings.lightning.panes.LightningPanesActivity"
+                  android:label="@string/lightning_panes_title"
+                  android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+                  android:exported="false" />
+
+        <activity android:name="com.android.settings.lightning.panes.LightningVolumeCustomiseActivity"
+                  android:label="@string/lightning_volume_custom_title"
+                  android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+                  android:exported="true"
+                  android:permission="android.permission.INTERNAL_SYSTEM_WINDOW">
+            <intent-filter>
+                <action android:name="com.android.settings.LIGHTNING_VOLUME_CUSTOMISE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <receiver android:name="com.android.settings.lightning.panes.TemporaryMuteReceiver"
+                  android:exported="false" />
+
         <activity android:name="com.lightning.thunderbolt.fragments.miscellaneous.LightningDexTouchpadActivity"
                   android:label="@string/lt_dex_touchpad"
                   android:theme="@android:style/Theme.DeviceDefault.NoActionBar"

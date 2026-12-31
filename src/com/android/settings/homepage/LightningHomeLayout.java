@@ -35,6 +35,7 @@ enum LightningHomeLayout {
     DECK(LightningDeckHome::new),
     SHEET(LightningSheetHome::new),
     QUAD(LightningQuadHome::new),
+    PANES(LightningPanesHome::new),
     ;
 
     private static final String KEY = "lightning_settings_layout";
@@ -59,6 +60,6 @@ enum LightningHomeLayout {
                 return layout;
             }
         }
-        return BLOCKS;
+        return PANES;
     }
 }
