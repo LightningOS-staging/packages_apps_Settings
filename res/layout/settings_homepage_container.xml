@@ -213,4 +213,11 @@
         android:layout_height="0dp"
         android:background="@color/lt_bg"
         android:importantForAccessibility="no" />
+
+    <FrameLayout
+        android:id="@+id/lt_home_stage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/lt_bg"
+        android:visibility="gone" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
