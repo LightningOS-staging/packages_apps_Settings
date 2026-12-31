@@ -1,3 +1,8 @@
+//
+// SPDX-FileCopyrightText: 2026 LightningOS
+// SPDX-License-Identifier: Apache-2.0
+//
+
 package {
     default_team: "trendy_team_android_settings_app",
     default_applicable_licenses: ["packages_apps_Settings_license"],
@@ -114,6 +119,7 @@ android_library {
         "MediaDrmSettingsFlagsLib",
         "Settings-change-ids",
         "SettingsLib",
+        "androidx.dynamicanimation_dynamicanimation",
         "SettingsLibActivityEmbedding",
         "SettingsLibService",
         "aconfig_settings_flags_lib",
