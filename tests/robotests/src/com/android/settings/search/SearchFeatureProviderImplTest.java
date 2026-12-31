@@ -14,6 +14,10 @@
  * limitations under the License.
  *
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.settings.search;
 
@@ -76,7 +80,7 @@ public class SearchFeatureProviderImplTest {
      */
     private void setupSearchIntentResolveInfo() {
         final String settingsIntelligencePackageName = mActivity.getString(
-                R.string.config_settingsintelligence_package_name);
+                R.string.config_settings_search_package_name);
         final Intent searchIntent = new Intent(Settings.ACTION_APP_SEARCH_SETTINGS)
                 .setPackage(settingsIntelligencePackageName);
         final ResolveInfo info = new ResolveInfo();

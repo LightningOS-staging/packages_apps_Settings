@@ -14,7 +14,7 @@
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingStart="18dp"
-    android:paddingEnd="8dp">
+    android:paddingEnd="18dp">
 
     <ImageView
         android:layout_width="24dp"
@@ -30,25 +30,9 @@
         android:layout_marginStart="10dp"
         android:layout_weight="1"
         android:ellipsize="end"
-        android:fontFamily="roboto-flex"
+        android:fontFamily="@string/lt_font_family"
         android:maxLines="1"
         android:text="@string/homepage_search"
         android:textColor="@color/lt_on_surface_variant"
         android:textSize="16sp" />
-
-    <FrameLayout
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="@drawable/lt_circle"
-        android:backgroundTint="@color/lt_network_accent"
-        android:importantForAccessibility="no">
-
-        <ImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_gravity="center"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_lt_mic"
-            android:tint="@color/lt_network_on_accent" />
-    </FrameLayout>
 </LinearLayout>
