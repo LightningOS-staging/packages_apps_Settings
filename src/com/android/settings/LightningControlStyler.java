@@ -55,6 +55,8 @@ final class LightningControlStyler implements Application.ActivityLifecycleCallb
         final ViewTreeObserver.OnGlobalLayoutListener listener =
                 () -> style(root, switchStyle, sliderStyle);
         root.getViewTreeObserver().addOnGlobalLayoutListener(listener);
+        root.getViewTreeObserver().addOnScrollChangedListener(
+                () -> style(root, switchStyle, sliderStyle));
     }
 
     @Override
@@ -112,12 +114,24 @@ final class LightningControlStyler implements Application.ActivityLifecycleCallb
         slider.setTickVisible(false);
         final SliderStyleDrawable drawable = ControlStyles.slider(slider.getContext(), style);
         slider.setBackground(drawable);
-        slider.getViewTreeObserver().addOnPreDrawListener(() -> {
+        final ViewTreeObserver.OnPreDrawListener preDraw = () -> {
             final float span = slider.getValueTo() - slider.getValueFrom();
             drawable.setHorizontalInset(slider.getTrackSidePadding());
             drawable.setLevel(span > 0
                     ? Math.round((slider.getValue() - slider.getValueFrom()) / span * 10000) : 0);
             return true;
+        };
+        slider.getViewTreeObserver().addOnPreDrawListener(preDraw);
+        slider.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(View view) {
+                view.getViewTreeObserver().addOnPreDrawListener(preDraw);
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(View view) {
+                view.getViewTreeObserver().removeOnPreDrawListener(preDraw);
+            }
         });
     }
 
@@ -134,7 +148,12 @@ final class LightningControlStyler implements Application.ActivityLifecycleCallb
         seekBar.setProgressBackgroundTintList(null);
         seekBar.setSecondaryProgressTintList(null);
         seekBar.setThumbTintList(null);
-        seekBar.setProgressDrawable(ControlStyles.slider(seekBar.getContext(), style));
+        final SliderStyleDrawable drawable = ControlStyles.slider(seekBar.getContext(), style);
+        final Object accent = seekBar.getTag(R.id.lightning_slider_accent);
+        if (accent != null) {
+            drawable.setAccent((int) accent);
+        }
+        seekBar.setProgressDrawable(drawable);
         seekBar.setThumb(thumb);
         seekBar.setThumbOffset(thumb.getIntrinsicWidth() / 2);
         seekBar.refreshDrawableState();

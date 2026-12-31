@@ -164,6 +164,16 @@ enum LightningPageStyle {
             if (bar != null && bar.getNavigationIcon() != null) {
                 bar.getNavigationIcon().mutate().setTint(onAccent);
             }
+            if (bar != null) {
+                bar.addOnLayoutChangeListener((view, l, t, r, b, oldL, oldT, oldR, oldB) -> {
+                    for (int i = 0; i < bar.getMenu().size(); i++) {
+                        final Drawable icon = bar.getMenu().getItem(i).getIcon();
+                        if (icon != null) {
+                            icon.mutate().setTint(onAccent);
+                        }
+                    }
+                });
+            }
             statusIcons(activity, isNight(context));
         }
     }

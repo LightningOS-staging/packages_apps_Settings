@@ -5,6 +5,9 @@
 
 package com.android.settings.widget;
 
+import com.android.internal.util.lightning.ControlStyles;
+import com.android.internal.util.lightning.SliderStyleDrawable;
+import com.android.settings.R;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -25,7 +28,11 @@ public class LightningSlider extends View {
     private final Paint mFillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path mPath = new Path();
     private final RectF mRect = new RectF();
+    private final Paint mOutlinePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float mDensity;
+    private final float mCornerScale;
+    private final int mStyle;
+    private final SliderStyleDrawable mStyled;
     private Drawable mIcon;
     private float mFraction;
     private OnChangeListener mListener;
@@ -33,14 +40,27 @@ public class LightningSlider extends View {
     public LightningSlider(Context context) {
         super(context);
         mDensity = context.getResources().getDisplayMetrics().density;
+        mCornerScale = context.getResources().getFloat(R.dimen.lt_ui_corner_scale);
+        mOutlinePaint.setStyle(Paint.Style.STROKE);
+        mOutlinePaint.setStrokeWidth(
+                context.getResources().getDimension(R.dimen.lt_ui_outline_width));
+        mOutlinePaint.setColor(context.getColor(R.color.lt_ui_outline));
         setMinimumHeight(Math.round(44 * mDensity));
         setFocusable(true);
         setClickable(true);
+        mStyle = ControlStyles.sliderStyle(context);
+        mStyled = mStyle == ControlStyles.DEFAULT ? null : ControlStyles.slider(context, mStyle);
+        if (mStyled != null) {
+            mStyled.setCallback(this);
+        }
     }
 
     public void setColors(int track, int fill) {
         mTrackPaint.setColor(track);
         mFillPaint.setColor(fill);
+        if (mStyled != null) {
+            mStyled.setAccent(fill);
+        }
         invalidate();
     }
 
@@ -68,6 +88,22 @@ public class LightningSlider extends View {
                 Math.round(44 * mDensity));
     }
 
+    @Override
+    protected boolean verifyDrawable(Drawable who) {
+        return who == mStyled || super.verifyDrawable(who);
+    }
+
+    private void drawIcon(Canvas canvas) {
+        if (mIcon == null) {
+            return;
+        }
+        final int size = Math.round(20 * mDensity);
+        final int left = Math.round(10 * mDensity);
+        final int y = Math.round((getHeight() - size) / 2f);
+        mIcon.setBounds(left, y, left + size, y + size);
+        mIcon.draw(canvas);
+    }
+
     private float knobX() {
         final float min = 44 * mDensity;
         return Math.max(min, getWidth() * mFraction) + 4 * mDensity;
@@ -75,10 +111,22 @@ public class LightningSlider extends View {
 
     @Override
     protected void onDraw(Canvas canvas) {
+        if (mStyled != null) {
+            mStyled.setBounds(0, 0, getWidth(), getHeight());
+            mStyled.setLevel(Math.round(mFraction * 10000));
+            mStyled.setState(getDrawableState());
+            mStyled.draw(canvas);
+            if (mStyle == ControlStyles.SLIDER_VESSEL
+                    || mStyle == ControlStyles.SLIDER_GAPLINE
+                    && getWidth() * mFraction > 44 * mDensity) {
+                drawIcon(canvas);
+            }
+            return;
+        }
         final float top = 4 * mDensity;
         final float bottom = getHeight() - 4 * mDensity;
-        final float big = 14 * mDensity;
-        final float small = 6 * mDensity;
+        final float big = 14 * mDensity * mCornerScale;
+        final float small = 6 * mDensity * mCornerScale;
         mRect.set(0, top, getWidth(), bottom);
         canvas.drawRoundRect(mRect, big, big, mTrackPaint);
         final float fill = Math.min(getWidth(), Math.max(44 * mDensity, getWidth() * mFraction));
@@ -87,16 +135,17 @@ public class LightningSlider extends View {
         mPath.addRoundRect(mRect, new float[] {big, big, small, small, small, small, big, big},
                 Path.Direction.CW);
         canvas.drawPath(mPath, mFillPaint);
-        if (mIcon != null) {
-            final int size = Math.round(20 * mDensity);
-            final int left = Math.round(10 * mDensity);
-            final int y = Math.round((getHeight() - size) / 2f);
-            mIcon.setBounds(left, y, left + size, y + size);
-            mIcon.draw(canvas);
-        }
+        drawIcon(canvas);
         final float knob = Math.min(getWidth() - 2 * mDensity, knobX());
         mRect.set(knob - 2 * mDensity, 0, knob + 2 * mDensity, getHeight());
-        canvas.drawRoundRect(mRect, 2 * mDensity, 2 * mDensity, mFillPaint);
+        canvas.drawRoundRect(mRect, 2 * mDensity * mCornerScale, 2 * mDensity * mCornerScale,
+                mFillPaint);
+        final float outline = mOutlinePaint.getStrokeWidth();
+        if (outline > 0) {
+            mRect.set(outline / 2, top + outline / 2, getWidth() - outline / 2,
+                    bottom - outline / 2);
+            canvas.drawRoundRect(mRect, big, big, mOutlinePaint);
+        }
     }
 
     @Override

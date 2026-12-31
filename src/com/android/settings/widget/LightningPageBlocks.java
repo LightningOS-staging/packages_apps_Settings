@@ -253,6 +253,10 @@ final class LightningPageBlocks {
             page.extension.maintain(screen, page);
             return;
         }
+        if (page.id.equals("display")) {
+            hide(screen, "brightness");
+            hide(screen, "dark_ui_mode");
+        }
         if (page.id.equals("sound")) {
             for (String key : VOLUME_KEYS) {
                 hide(screen, key);
