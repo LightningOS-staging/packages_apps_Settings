@@ -9,7 +9,6 @@ import android.content.Intent;
 import android.os.BatteryManager;
 import android.os.SystemProperties;
 import android.text.TextUtils;
-import android.text.format.DateUtils;
 import android.view.View;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
@@ -19,6 +18,7 @@ import androidx.preference.Preference;
 import com.android.settings.R;
 import com.android.settings.widget.LightningPalette;
 import com.android.settingslib.fuelgauge.BatteryStatus;
+import com.android.settingslib.utils.StringUtil;
 import com.google.android.material.chip.ChipGroup;
 
 import java.util.ArrayList;
@@ -77,7 +77,8 @@ final class LightningTodayHome implements LightningStageLayout {
         final long remaining = s.getContext().getSystemService(BatteryManager.class)
                 .computeChargeTimeRemaining();
         return remaining > 0 ? s.str(R.string.lt_stage_full_in,
-                DateUtils.formatElapsedTime(remaining / 1000))
+                StringUtil.formatElapsedTime(
+                        s.getContext(), remaining, false, false))
                 : s.str(R.string.lt_card_battery_charging);
     }
 

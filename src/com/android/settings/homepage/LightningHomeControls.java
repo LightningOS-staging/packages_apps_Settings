@@ -37,6 +37,8 @@ import com.android.settingslib.fuelgauge.BatterySaverUtils;
 import java.util.function.IntConsumer;
 import java.util.function.Predicate;
 
+import lineageos.health.HealthInterface;
+
 final class LightningHomeControls {
 
     private static final String TAG = "LightningHomeControls";
@@ -195,8 +197,12 @@ final class LightningHomeControls {
     }
 
     Toggle chargingControl() {
+        if (!HealthInterface.isChargingControlSupported(mContext)) {
+            return null;
+        }
+        final HealthInterface health = HealthInterface.getInstance(mContext);
         return new Toggle(R.string.lt_stage_charging_control,
-                R.drawable.ic_lt_electrical_services, false, on -> false);
+                R.drawable.ic_lt_electrical_services, health.getEnabled(), health::setEnabled);
     }
 
     Toggle location() {

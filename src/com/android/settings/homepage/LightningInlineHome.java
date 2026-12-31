@@ -129,6 +129,7 @@ final class LightningInlineHome implements LightningStageLayout {
         bar.setEnabled(control.enabled);
         bar.setProgressTintList(ColorStateList.valueOf(s.color(tone.accent)));
         bar.setThumbTintList(ColorStateList.valueOf(s.color(tone.accent)));
+        bar.setTag(R.id.lightning_slider_accent, s.color(tone.accent));
         bar.setContentDescription(s.str(control.title));
         bar.setMinimumHeight(s.dp(48));
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {

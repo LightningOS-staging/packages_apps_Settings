@@ -898,8 +898,8 @@ final class LightningHomeCanvas extends LinearLayout {
     }
 
     private void applyStyle(GradientDrawable shape, int topRadius, int bottomRadius) {
-        final float upper = dp(topRadius);
-        final float lower = dp(bottomRadius);
+        final float upper = getResources().getDimension(topRadius);
+        final float lower = getResources().getDimension(bottomRadius);
         LightningPalette.shape(getContext(), shape,
                 LightningPalette.radii(upper, upper, lower, lower));
     }

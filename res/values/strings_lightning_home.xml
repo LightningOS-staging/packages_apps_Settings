@@ -102,4 +102,5 @@
     <string name="lt_stage_recent">Recently opened</string>
     <string name="lt_stage_free">Free</string>
     <string name="lt_stage_brightness">Brightness</string>
+    <item type="id" name="lightning_slider_accent" />
 </resources>
