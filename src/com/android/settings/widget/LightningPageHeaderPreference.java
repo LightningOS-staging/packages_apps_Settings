@@ -96,7 +96,7 @@ public class LightningPageHeaderPreference extends Preference {
         final View card = holder.findViewById(R.id.lt_card);
         final GradientDrawable block = new GradientDrawable();
         block.setColor(container);
-        block.setCornerRadii(LightningPalette.radii(0, 0, radius, radius));
+        LightningPalette.shape(context, block, LightningPalette.radii(0, 0, radius, radius));
         card.setBackground(block);
         card.setClipToOutline(true);
 

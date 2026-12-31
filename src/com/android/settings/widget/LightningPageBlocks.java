@@ -121,7 +121,7 @@ final class LightningPageBlocks {
         mOnSurface = context.getColor(R.color.lt_on_surface);
         mOnVariant = context.getColor(R.color.lt_on_surface_variant);
         mOutline = context.getColor(R.color.lt_outline);
-        mFont = Typeface.create("roboto-flex", Typeface.NORMAL);
+        mFont = Typeface.create(context.getString(R.string.lt_font_family), Typeface.NORMAL);
     }
 
     static void prepare(PreferenceScreen screen, LightningPages.Page page) {
@@ -368,7 +368,8 @@ final class LightningPageBlocks {
     private GradientDrawable shape(int color, float tl, float tr, float br, float bl) {
         final GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(color);
-        drawable.setCornerRadii(LightningPalette.radii(dp(tl), dp(tr), dp(br), dp(bl)));
+        LightningPalette.shape(mContext, drawable,
+                LightningPalette.radii(dp(tl), dp(tr), dp(br), dp(bl)));
         return drawable;
     }
 
