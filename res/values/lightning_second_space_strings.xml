@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="second_space_title">Second Space</string>
+    <string name="second_space_main_title">Main space</string>
+    <string name="second_space_summary">A second phone inside this one</string>
+    <string name="second_space_intro">Second Space has its own apps, files, accounts and wallpaper. Enter its PIN on the lock screen to open it.</string>
+    <string name="second_space_keywords">second space, dual space, hide apps, private, another user</string>
+    <string name="second_space_create">Create Second Space</string>
+    <string name="second_space_creating">Creating your space\u2026</string>
+    <string name="second_space_switch">Switch to Second Space</string>
+    <string name="second_space_switch_main">Switch to main space</string>
+    <string name="second_space_shortcut">Home screen shortcut</string>
+    <string name="second_space_chip">Status bar chip</string>
+    <string name="second_space_delete">Delete Second Space</string>
+    <string name="second_space_delete_summary">Erases everything in it</string>
+    <string name="second_space_delete_title">Delete Second Space?</string>
+    <string name="second_space_delete_message">All its apps, photos, files and accounts are erased. This can\u2019t be undone.</string>
+    <string name="second_space_delete_confirm">Delete</string>
+    <string name="second_space_needs_pin">Set a PIN screen lock first</string>
+    <string name="second_space_pin_title">PIN for Second Space</string>
+    <string name="second_space_pin_message">Must be different from your main PIN.</string>
+    <string name="second_space_new_pin">New PIN</string>
+    <string name="second_space_repeat_pin">Repeat PIN</string>
+    <string name="second_space_pin_short">Use at least 4 digits</string>
+    <string name="second_space_pin_mismatch">The PINs don\u2019t match</string>
+    <string name="second_space_pin_same">That is your main PIN. Choose another</string>
+    <string name="second_space_failed">That didn\u2019t work. Try again</string>
+</resources>

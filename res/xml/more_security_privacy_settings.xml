@@ -14,6 +14,9 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+-->
 
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -253,5 +256,12 @@
         android:title="@string/no_storage_restrict_title"
         android:summary="@string/no_storage_restrict_summary"
         android:defaultValue="false"/>
+
+    <Preference
+        android:order="90"
+        android:key="lightning_second_space_entry"
+        android:title="@string/second_space_title"
+        android:summary="@string/second_space_summary"
+        android:fragment="com.android.settings.lightning.secondspace.SecondSpaceSettings" />
 
 </PreferenceScreen>

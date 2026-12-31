@@ -6912,5 +6912,38 @@
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".lightning.secondspace.SecondSpaceSwitchActivity"
+            android:exported="true"
+            android:permission="android.permission.MANAGE_USERS"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <activity-alias
+            android:name=".lightning.secondspace.OpenSecondSpace"
+            android:targetActivity=".lightning.secondspace.SecondSpaceSwitchActivity"
+            android:label="@string/second_space_title"
+            android:icon="@drawable/ic_lightning_second_space_shortcut"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".lightning.secondspace.OpenMainSpace"
+            android:targetActivity=".lightning.secondspace.SecondSpaceSwitchActivity"
+            android:label="@string/second_space_main_title"
+            android:icon="@drawable/ic_lightning_second_space_shortcut"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
     </application>
 </manifest>
